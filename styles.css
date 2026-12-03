@@ -154,3 +154,113 @@ a:hover { text-decoration: underline; }
   .archive-grid { grid-template-columns: 1fr; }
   .nav a:not(.nav-cta) { display: none; }
 }
+
+
+/* === Advanced gradient theme — Intalks Inc. signature background === */
+:root {
+  --accent-2: #00b7eb;
+  --accent-3: #ff5ea8;
+  --accent-4: #2ee6a8;
+}
+
+body { background: #edeafd; }
+
+/* Animated mesh gradient field */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 38% at 16% 20%, rgba(91, 61, 240, 0.36), transparent 62%),
+    radial-gradient(38% 34% at 84% 14%, rgba(0, 183, 235, 0.32), transparent 62%),
+    radial-gradient(46% 42% at 80% 84%, rgba(255, 94, 168, 0.26), transparent 64%),
+    radial-gradient(40% 36% at 22% 86%, rgba(46, 230, 168, 0.22), transparent 62%),
+    linear-gradient(135deg, #f5f2ff 0%, #eae7fd 45%, #e2f3fd 100%);
+  animation: mesh-drift 26s ease-in-out infinite alternate;
+}
+@keyframes mesh-drift {
+  from { transform: translate3d(-2%, -1%, 0) scale(1) rotate(0deg); }
+  to   { transform: translate3d(2%, 2%, 0) scale(1.09) rotate(2deg); }
+}
+
+/* Fine blueprint grid over the mesh, fading toward the bottom */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(29, 24, 54, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 24, 54, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+}
+
+/* Glass header with a gradient hairline */
+.site-header {
+  background: rgba(246, 244, 255, 0.78);
+  border-bottom: none;
+  box-shadow: 0 1px 0 rgba(91, 61, 240, 0.18), 0 10px 34px rgba(66, 44, 180, 0.08);
+}
+
+/* Gradient headline */
+.hero { position: relative; }
+.hero h1 {
+  background: linear-gradient(93deg, #1d1836 5%, #5b3df0 42%, #008fc7 72%, #d63384 102%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.eyebrow {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gradient buttons with a glow */
+.btn-primary {
+  background: linear-gradient(120deg, #5b3df0 0%, #7b2ff7 48%, #0090c8 110%);
+  box-shadow: 0 10px 26px rgba(91, 61, 240, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-primary:hover {
+  background: linear-gradient(120deg, #452bc4 0%, #6a1fe0 48%, #007fb3 110%);
+  box-shadow: 0 14px 32px rgba(91, 61, 240, 0.45);
+  transform: translateY(-1px);
+}
+.btn-ghost { background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(6px); }
+
+/* Cards with gradient hairline borders and lift */
+.card, .product-card, .step, .contact-box {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.96)) padding-box,
+    linear-gradient(140deg, rgba(91, 61, 240, 0.45), rgba(0, 183, 235, 0.30) 52%, rgba(255, 94, 168, 0.32)) border-box;
+  box-shadow: 0 12px 30px rgba(52, 36, 140, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover, .product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px rgba(52, 36, 140, 0.16);
+}
+
+/* Let the mesh breathe through the alternate sections */
+.section-alt { background: rgba(255, 255, 255, 0.42); }
+
+/* Gradient tag pills */
+.tag {
+  background: linear-gradient(120deg, rgba(91, 61, 240, 0.13), rgba(0, 183, 235, 0.13));
+  border-color: rgba(91, 61, 240, 0.25);
+}
+
+::selection { background: rgba(91, 61, 240, 0.28); }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  .card, .product-card, .btn-primary { transition: none; }
+}
