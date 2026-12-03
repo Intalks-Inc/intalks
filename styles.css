@@ -270,3 +270,19 @@ body::after {
   body::before, .hero h1 { animation: none; }
   .card, .product-card, .btn-primary { transition: none; }
 }
+
+
+/* === Center alignment pass === */
+body { text-align: center; }
+.hero h1, .lede, .section-lede, .pricing-line, .pitch-line { margin-left: auto; margin-right: auto; }
+.hero-actions { justify-content: center; }
+.contact-form { text-align: center; }
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea { text-align: center; }
+.systems-list { display: inline-block; text-align: center; }
+.systems-list li { padding-left: 0; }
+.systems-list li::before {
+  position: static; display: inline-block; margin-right: 8px; vertical-align: middle;
+}
+.footer-inner { justify-content: center; }
