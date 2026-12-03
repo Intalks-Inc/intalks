@@ -107,6 +107,10 @@ a:hover { text-decoration: underline; }
 .product-card .product-line { color: var(--ink); }
 .product-link { display: inline-block; margin-top: 16px; font-weight: 700; }
 .pricing-line { margin-top: 28px; color: var(--muted); font-size: 1rem; max-width: 640px; }
+.pitch-line { margin-top: 32px; font-size: 1.08rem; font-weight: 600; max-width: 760px; }
+.systems-list { list-style: none; margin-top: 12px; }
+.systems-list li { color: var(--muted); font-size: 0.95rem; padding: 5px 0 5px 18px; position: relative; }
+.systems-list li::before { content: ""; position: absolute; left: 0; top: 13px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
 /* Archive */
 .archive-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
