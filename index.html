@@ -119,9 +119,23 @@
 
   <section id="contact" class="section section-alt">
     <div class="wrap contact-box">
-      <h2>Talk to Intalks Inc.</h2>
-      <p>HQ10 is opening to its first offices, and Version is in active development. If either sounds like your team, we would like to hear from you.</p>
-      <a class="btn btn-primary" href="https://github.com/Intalks-Inc">Intalks Inc. on GitHub</a>
+      <h2>Contact Intalks</h2>
+      <p>HQ10 is opening to its first offices, and Version is in active development. If either sounds like your team, send us a message.</p>
+      <form class="contact-form" action="https://formsubmit.co/dr.k.narwal@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from the Intalks Inc. website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://intalks-inc.github.io/intalks/#contact">
+        <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off">
+        <label for="cf-name">Your name</label>
+        <input id="cf-name" type="text" name="name" required>
+        <label for="cf-email">Your email</label>
+        <input id="cf-email" type="email" name="email" required>
+        <label for="cf-org">Organization <span>(optional)</span></label>
+        <input id="cf-org" type="text" name="organization">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" rows="5" required></textarea>
+        <button type="submit" class="btn btn-primary">Send message</button>
+      </form>
     </div>
   </section>
 
@@ -130,7 +144,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>&copy; 2026 Intalks Inc. &middot; Toronto, Ontario, Canada</p>
-    <p><a href="https://github.com/Intalks-Inc/intalks">GitHub</a></p>
+    <p><a href="#contact">Contact</a></p>
   </div>
 </footer>
 
