@@ -315,3 +315,35 @@ body { text-align: center; }
 .tab-panel { padding-top: 38px; }
 .tab-panel[hidden] { display: none; }
 .tab-panel .section-lede { margin-left: auto; margin-right: auto; }
+
+
+/* === Compact contact band and popup form === */
+.contact-band { max-width: 640px; margin: 0 auto; }
+.contact-band p { color: var(--muted); margin-bottom: 26px; }
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(29, 24, 54, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-overlay[hidden] { display: none; }
+.modal-card {
+  position: relative; width: 100%; max-width: 560px;
+  max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border-radius: var(--radius);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.98)) padding-box,
+    linear-gradient(140deg, rgba(91, 61, 240, 0.45), rgba(0, 183, 235, 0.30) 52%, rgba(255, 94, 168, 0.32)) border-box;
+  box-shadow: 0 30px 70px rgba(29, 24, 54, 0.35);
+  padding: 40px 38px 36px;
+}
+.modal-card h2 { margin-bottom: 8px; }
+.modal-lede { color: var(--muted); margin-bottom: 10px; }
+.modal-close {
+  position: absolute; top: 10px; right: 16px;
+  background: none; border: none; cursor: pointer;
+  font-size: 1.9rem; line-height: 1; color: var(--muted);
+}
+.modal-close:hover { color: var(--ink); }
