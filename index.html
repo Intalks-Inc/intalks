@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Intalks Inc. · HQ10, Version and Koiq</title>
-<meta name="description" content="Intalks Inc. builds HQ10, the operating system for distributed companies, Version, the browser word processor for long, serious documents, and Koiq, your private newspaper.">
+<title>Intalks Inc. · HQ10, Version, Koiq, Oviano and Meridian</title>
+<meta name="description" content="Intalks Inc. builds HQ10, the operating system for distributed companies, Version, the browser word processor for long, serious documents, Koiq, your private newspaper, Oviano, an intelligence terminal for the knowledge economy, and Meridian, a graph of industrial products.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -17,9 +17,6 @@
     <a class="brand" href="#top">Intalks <span>Inc.</span></a>
     <nav class="nav">
       <a href="#products">Products</a>
-      <a href="#hq10">HQ10</a>
-      <a href="#version">Version</a>
-      <a href="#koiq">Koiq</a>
       <a class="nav-cta" href="#contact">Contact</a>
     </nav>
   </div>
@@ -31,132 +28,151 @@
     <div class="wrap">
       <p class="eyebrow">Intalks Inc. &middot; Toronto, Canada</p>
       <h1>The office, the editor, the newspaper.</h1>
-      <p class="lede">Intalks Inc. builds three products. <strong>HQ10</strong>, the operating system for distributed companies. <strong>Version</strong>, a browser word processor built for long, serious documents. And <strong>Koiq</strong>, your private newspaper.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#hq10">Meet HQ10</a>
-        <a class="btn btn-ghost" href="#version">Explore Version</a>
-      </div>
+      <p class="lede">Intalks Inc. builds five products. <strong>HQ10</strong> for distributed companies. <strong>Version</strong> for long documents. <strong>Koiq</strong> for readers. <strong>Oviano</strong> for the knowledge economy. And <strong>Meridian</strong> for industrial products.</p>
     </div>
   </section>
 
   <section id="products" class="section">
     <div class="wrap">
       <h2>Products</h2>
-      <div class="product-grid">
-        <article class="product-card">
-          <p class="tag">First product</p>
-          <h3>HQ10</h3>
-          <p class="product-line">The office your distributed company actually lives in.</p>
-          <p>It started as a virtual office, a map where you see your teammates and walk into rooms. It has become an operating system for distributed companies. It covers who's here, what was decided, what's being worked on, and what needs your attention.</p>
-          <a class="product-link" href="#hq10">More about HQ10</a>
-        </article>
-        <article class="product-card">
-          <p class="tag">Second product</p>
-          <h3>Version</h3>
-          <p class="product-line">A word processor for long, serious documents.</p>
-          <p>Footnotes, citations, cover pages, tables of contents, and versions, with Word files that go in and out intact. Built in the browser, for theses, books, and reports that deserve a real page.</p>
-          <a class="product-link" href="#version">More about Version</a>
-        </article>
-        <article class="product-card">
-          <p class="tag">Third product</p>
-          <h3>Koiq</h3>
-          <p class="product-line">Your private newspaper.</p>
-          <p>Made from free public sources and run on your own computer. Name any topic and Koiq prints a daily paper for it, set like a real broadsheet, with a knowledge graph of the people and ideas inside.</p>
-          <a class="product-link" href="#koiq">More about Koiq</a>
-        </article>
+      <div class="tab-bar" role="tablist" aria-label="Products">
+        <button class="tab-btn" role="tab" id="tab-hq10" aria-controls="panel-hq10" aria-selected="true" data-tab="hq10">HQ10</button>
+        <button class="tab-btn" role="tab" id="tab-version" aria-controls="panel-version" aria-selected="false" data-tab="version">Version</button>
+        <button class="tab-btn" role="tab" id="tab-koiq" aria-controls="panel-koiq" aria-selected="false" data-tab="koiq">Koiq</button>
+        <button class="tab-btn" role="tab" id="tab-oviano" aria-controls="panel-oviano" aria-selected="false" data-tab="oviano">Oviano</button>
+        <button class="tab-btn" role="tab" id="tab-meridian" aria-controls="panel-meridian" aria-selected="false" data-tab="meridian">Meridian</button>
       </div>
-    </div>
-  </section>
 
-  <section id="hq10" class="section section-alt">
-    <div class="wrap">
-      <h2>HQ10, an operating system for distributed companies</h2>
-      <p class="section-lede">The office map is still the front door. Behind it sits the whole company, in three layers.</p>
-      <div class="cards">
-        <article class="card">
-          <h3>1. The place</h3>
-          <p><strong>Paper</strong> is the morning briefing. <strong>Space</strong> is the floor plan. <strong>Street</strong> is the whole company at a glance. Every office sits on its own block, in local time, with lit windows, live meetings, and a plaza for town halls. Click-to-call anyone, knock when they're busy, or join a room. No competitor has this. It is the part people remember.</p>
-        </article>
-        <article class="card">
-          <h3>2. The systems</h3>
-          <p>Behind the map are the tools a company otherwise spreads across a dozen apps, each with one source of truth, so nothing disagrees.</p>
-          <ul class="systems-list">
-            <li>Decisions, goals and follow-ups</li>
-            <li>Projects and issues</li>
-            <li>Calendar and booking pages</li>
-            <li>Messages</li>
-            <li>Docs and knowledge search</li>
-            <li>Org chart, offices and floors</li>
-            <li>Hiring, skills and visitors</li>
-            <li>Clients CRM</li>
-            <li>Podcast studio</li>
-            <li>Remote desk</li>
-            <li>Automations and an agent marketplace</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>3. The intelligence</h3>
-          <p>One assistant, <strong>Iris</strong>, sits on top of everything. She briefs you, and answers "who's free, what did we decide, what's waiting on me" the same way everywhere. She can book, message and schedule, once you confirm.</p>
-        </article>
-      </div>
-      <p class="pitch-line">Gather's sense of place, plus Notion and Linear's memory, plus a chief of staff. A remote or multi-office company can replace the glue between the tools it already pays for. Built for founders, ops leads and chiefs of staff who feel their company has lost its office.</p>
-      <p class="pricing-line">Free for up to 10 people. Team plans from $12 per member per month, billed annually. Guests are free, and AI agents get their own desks.</p>
-    </div>
-  </section>
+      <section class="tab-panel" id="panel-hq10" role="tabpanel" aria-labelledby="tab-hq10">
+        <p class="tag">First product</p>
+        <h2>HQ10, an operating system for distributed companies</h2>
+        <p class="section-lede">The office map is still the front door. Behind it sits the whole company, in three layers.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>1. The place</h3>
+            <p><strong>Paper</strong> is the morning briefing. <strong>Space</strong> is the floor plan. <strong>Street</strong> is the whole company at a glance. Every office sits on its own block, in local time, with lit windows, live meetings, and a plaza for town halls. Click-to-call anyone, knock when they're busy, or join a room. No competitor has this. It is the part people remember.</p>
+          </article>
+          <article class="card">
+            <h3>2. The systems</h3>
+            <p>Behind the map are the tools a company otherwise spreads across a dozen apps, each with one source of truth, so nothing disagrees.</p>
+            <ul class="systems-list">
+              <li>Decisions, goals and follow-ups</li>
+              <li>Projects and issues</li>
+              <li>Calendar and booking pages</li>
+              <li>Messages</li>
+              <li>Docs and knowledge search</li>
+              <li>Org chart, offices and floors</li>
+              <li>Hiring, skills and visitors</li>
+              <li>Clients CRM</li>
+              <li>Podcast studio</li>
+              <li>Remote desk</li>
+              <li>Automations and an agent marketplace</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>3. The intelligence</h3>
+            <p>One assistant, <strong>Iris</strong>, sits on top of everything. She briefs you, and answers "who's free, what did we decide, what's waiting on me" the same way everywhere. She can book, message and schedule, once you confirm.</p>
+          </article>
+        </div>
+        <p class="pitch-line">Gather's sense of place, plus Notion and Linear's memory, plus a chief of staff. A remote or multi-office company can replace the glue between the tools it already pays for. Built for founders, ops leads and chiefs of staff who feel their company has lost its office.</p>
+        <p class="pricing-line">Free for up to 10 people. Team plans from $12 per member per month, billed annually. Guests are free, and AI agents get their own desks.</p>
+      </section>
 
-  <section id="version" class="section">
-    <div class="wrap">
-      <h2>Version. The page you print is the page you see</h2>
-      <p class="section-lede">In Word on the web, the default editing view hides footnotes, margins and headers. In Google Docs' pageless format, page numbers, headers, footers, watermarks and columns disappear. Version keeps the whole page in front of you while you write.</p>
-      <div class="cards">
-        <article class="card">
-          <h3>The real page, while you edit</h3>
-          <p>Footnotes sit at the foot of the page, margins and headers stay where they belong, and page numbers are always visible, because a serious document is a page, not an endless scroll.</p>
-        </article>
-        <article class="card">
-          <h3>Built for theses and books</h3>
-          <p>Cover pages, tables of contents, citations and footnotes are first-class parts of the document, not afterthoughts. This is a tool for work that runs to hundreds of pages.</p>
-        </article>
-        <article class="card">
-          <h3>Word files, intact</h3>
-          <p>Documents go in and out as Word files without losing their structure, and every version of your work is kept as you write. Calm and fast like a writing app, exact like a typesetter.</p>
-        </article>
-      </div>
-      <p class="pitch-line">What makes Version one of a kind is underneath. Its architecture is plug-in based, so new capabilities plug into the editor as modules instead of being bolted on.</p>
-    </div>
-  </section>
+      <section class="tab-panel" id="panel-version" role="tabpanel" aria-labelledby="tab-version" hidden>
+        <p class="tag">Second product</p>
+        <h2>Version. The page you print is the page you see</h2>
+        <p class="section-lede">In Word on the web, the default editing view hides footnotes, margins and headers. In Google Docs' pageless format, page numbers, headers, footers, watermarks and columns disappear. Version keeps the whole page in front of you while you write.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>The real page, while you edit</h3>
+            <p>Footnotes sit at the foot of the page, margins and headers stay where they belong, and page numbers are always visible, because a serious document is a page, not an endless scroll.</p>
+          </article>
+          <article class="card">
+            <h3>Built for theses and books</h3>
+            <p>Cover pages, tables of contents, citations and footnotes are first-class parts of the document, not afterthoughts. This is a tool for work that runs to hundreds of pages.</p>
+          </article>
+          <article class="card">
+            <h3>Word files, intact</h3>
+            <p>Documents go in and out as Word files without losing their structure, and every version of your work is kept as you write. Calm and fast like a writing app, exact like a typesetter.</p>
+          </article>
+        </div>
+        <p class="pitch-line">What makes Version one of a kind is underneath. Its architecture is plug-in based, so new capabilities plug into the editor as modules instead of being bolted on.</p>
+      </section>
 
+      <section class="tab-panel" id="panel-koiq" role="tabpanel" aria-labelledby="tab-koiq" hidden>
+        <p class="tag">Third product</p>
+        <h2>Koiq. Your private newspaper</h2>
+        <p class="section-lede">Made from free public sources and run on your own computer. Name any subject and Koiq prints a paper for it every day.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Topics and papers</h3>
+            <p>Name any subject. A crawler searches the internet for feeds about it, reads each one to check it is really on topic, follows the best, and prints a paper set like a real broadsheet, with repeats removed and every story credited.</p>
+          </article>
+          <article class="card">
+            <h3>Newsstand and source library</h3>
+            <p>Six newspaper designs, from a blackletter broadsheet to a red-top tabloid, with back issues and read-aloud. Behind them sits a library of about 900 well-known feeds, each one checked to be alive.</p>
+          </article>
+          <article class="card">
+            <h3>Knowledge graph</h3>
+            <p>A live map of the people, organisations, places and ideas in your stories and how they connect, with every link traceable to its story. AI summaries are checked against each story's own figures and names.</p>
+          </article>
+        </div>
+        <p class="pitch-line">Koiq runs entirely on your own computer and your data stays yours. Papers can post themselves to Bluesky, Mastodon, Telegram or Discord on a daily schedule.</p>
+      </section>
 
-  <section id="koiq" class="section section-alt">
-    <div class="wrap">
-      <h2>Koiq. Your private newspaper</h2>
-      <p class="section-lede">Made from free public sources and run on your own computer. Name any subject and Koiq prints a paper for it every day.</p>
-      <div class="cards">
-        <article class="card">
-          <h3>Topics and papers</h3>
-          <p>Name any subject. A crawler searches the internet for feeds about it, reads each one to check it is really on topic, follows the best, and prints a paper set like a real broadsheet, with repeats removed and every story credited.</p>
-        </article>
-        <article class="card">
-          <h3>Newsstand and source library</h3>
-          <p>Six newspaper designs, from a blackletter broadsheet to a red-top tabloid, with back issues and read-aloud. Behind them sits a library of about 900 well-known feeds, each one checked to be alive.</p>
-        </article>
-        <article class="card">
-          <h3>Knowledge graph</h3>
-          <p>A live map of the people, organisations, places and ideas in your stories and how they connect, with every link traceable to its story. AI summaries are checked against each story's own figures and names.</p>
-        </article>
-      </div>
-      <p class="pitch-line">Koiq runs entirely on your own computer and your data stays yours. Papers can post themselves to Bluesky, Mastodon, Telegram or Discord on a daily schedule.</p>
+      <section class="tab-panel" id="panel-oviano" role="tabpanel" aria-labelledby="tab-oviano" hidden>
+        <p class="tag">Fourth product</p>
+        <h2>Oviano. An intelligence terminal for the knowledge economy</h2>
+        <p class="section-lede">Oviano joins research, funding, talent, companies, policy and media into one graph of organisations. It shows who starts the stories, who funds and carries them, and how fast they spread.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Profiles for every buyer</h3>
+            <p>One store, arranged around the question each buyer brings. A terminal for analysts, research intelligence for research offices and funders, a venture scout for spinouts and IP, and desks for climate and policy evidence, talent and skills, funding and tenders, and narrative teams.</p>
+          </article>
+          <article class="card">
+            <h3>Themes, citations and scenarios</h3>
+            <p>Every subject becomes a page of its own, with milestones, a calendar and the latest items as they land. Citation analysis runs on open data, and the Scenario Lab simulates how real organisations react when the world changes.</p>
+          </article>
+          <article class="card">
+            <h3>Runs on your own computer</h3>
+            <p>Everything runs locally, in plain Python and SQLite with a vanilla JavaScript front end. There are no build steps and no external services beyond the public sources it reads.</p>
+          </article>
+        </div>
+        <p class="pitch-line">Oviano watches the whole knowledge economy at once, so a story can be followed from the lab to the funder to the front page.</p>
+      </section>
+
+      <section class="tab-panel" id="panel-meridian" role="tabpanel" aria-labelledby="tab-meridian" hidden>
+        <p class="tag">Fifth product</p>
+        <h2>Meridian. A graph of industrial products</h2>
+        <p class="section-lede">Meridian is built only from sources that can be cited. Maker catalogues, the size tables of the standards that define generic parts, and public registries. Every value links to the page or file it was read from. There are no scores, no demo records and no invented prices.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Four ways in</h3>
+            <p>Come in by company, by catalogue, by thread, or by requirement. Ask for every screw that uses an M6 thread, or every bearing whose published rating life meets your target, and Meridian computes the answer from the makers' own values.</p>
+          </article>
+          <article class="card">
+            <h3>The Atlas and the library</h3>
+            <p>The Atlas maps the whole catalogue, showing how many companies make or offer each type. The library links makers' own catalogues, datasheets and manuals at the source. Nothing is copied, and every source is reviewed before it is used.</p>
+          </article>
+          <article class="card">
+            <h3>Launch</h3>
+            <p>The Launch workspace turns a business idea into a plan. Supplier networks ranked your way, sourcing and inventory plans, unit economics and a twelve month cash view, all built from the graph.</p>
+          </article>
+        </div>
+        <p class="pitch-line">Registers and regulators add companies and certified products at world scale, from ENERGY STAR and the FDA to company registers across some two hundred countries.</p>
+      </section>
+
     </div>
   </section>
 
   <section id="contact" class="section section-alt">
     <div class="wrap contact-box">
       <h2>Contact Intalks</h2>
-      <p>HQ10 is opening to its first offices. Version is in active development, and Koiq runs on your own computer today. If any of them sounds like your team, send us a message.</p>
+      <p>HQ10 is opening to its first offices. Version is in active development. Oviano, Meridian and Koiq run on your own computer today. If any of them sounds like your team, send us a message.</p>
       <form class="contact-form" action="https://formsubmit.co/dr.k.narwal@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="New message from the Intalks Inc. website">
         <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://intalks-inc.github.io/intalks/#contact">
+        <input type="hidden" name="_next" value="https://intalks.com/#contact">
         <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off">
         <label for="cf-name">Your name</label>
         <input id="cf-name" type="text" name="name" required>
@@ -179,6 +195,32 @@
     <p><a href="#contact">Contact</a></p>
   </div>
 </footer>
+
+<script>
+(function () {
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var panels = {};
+  buttons.forEach(function (btn) {
+    panels[btn.getAttribute("data-tab")] = document.getElementById("panel-" + btn.getAttribute("data-tab"));
+  });
+  function activate(name, updateHash) {
+    if (!panels[name]) { name = "hq10"; }
+    buttons.forEach(function (btn) {
+      var active = btn.getAttribute("data-tab") === name;
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+      panels[btn.getAttribute("data-tab")].hidden = !active;
+    });
+    if (updateHash) {
+      try { history.replaceState(null, "", "#" + name); } catch (e) {}
+    }
+  }
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () { activate(btn.getAttribute("data-tab"), true); });
+  });
+  var start = (window.location.hash || "").replace("#", "");
+  if (start && panels[start]) { activate(start, false); }
+})();
+</script>
 
 </body>
 </html>

@@ -292,3 +292,26 @@ body { text-align: center; }
 @media (min-width: 821px) {
   .product-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+
+/* === Product tabs === */
+.tab-bar {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  margin: 30px 0 6px;
+}
+.tab-btn {
+  font-family: "Sora", "Manrope", sans-serif; font-weight: 700; font-size: 1rem;
+  padding: 11px 24px; border-radius: 999px; cursor: pointer;
+  color: var(--muted); background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+}
+.tab-btn:hover { color: var(--ink); transform: translateY(-1px); }
+.tab-btn[aria-selected="true"] {
+  color: #fff; border-color: transparent;
+  background: linear-gradient(120deg, #5b3df0 0%, #7b2ff7 48%, #0090c8 110%);
+  box-shadow: 0 10px 26px rgba(91, 61, 240, 0.35);
+}
+.tab-panel { padding-top: 38px; }
+.tab-panel[hidden] { display: none; }
+.tab-panel .section-lede { margin-left: auto; margin-right: auto; }
