@@ -286,3 +286,9 @@ body { text-align: center; }
   position: static; display: inline-block; margin-right: 8px; vertical-align: middle;
 }
 .footer-inner { justify-content: center; }
+
+
+/* Three products across on wide screens */
+@media (min-width: 821px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
