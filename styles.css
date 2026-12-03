@@ -178,11 +178,11 @@ body::before {
     radial-gradient(46% 42% at 80% 84%, rgba(255, 94, 168, 0.26), transparent 64%),
     radial-gradient(40% 36% at 22% 86%, rgba(46, 230, 168, 0.22), transparent 62%),
     linear-gradient(135deg, #f5f2ff 0%, #eae7fd 45%, #e2f3fd 100%);
-  animation: mesh-drift 26s ease-in-out infinite alternate;
+  animation: mesh-drift 15s ease-in-out infinite alternate;
 }
 @keyframes mesh-drift {
-  from { transform: translate3d(-2%, -1%, 0) scale(1) rotate(0deg); }
-  to   { transform: translate3d(2%, 2%, 0) scale(1.09) rotate(2deg); }
+  from { transform: translate3d(-3.5%, -2%, 0) scale(1) rotate(0deg); filter: hue-rotate(0deg); }
+  to   { transform: translate3d(3.5%, 2.5%, 0) scale(1.12) rotate(2.5deg); filter: hue-rotate(24deg); }
 }
 
 /* Fine blueprint grid over the mesh, fading toward the bottom */
@@ -193,9 +193,9 @@ body::after {
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(29, 24, 54, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(29, 24, 54, 0.055) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(rgba(29, 24, 54, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 24, 54, 0.05) 1px, transparent 1px);
+  background-size: 13px 13px;
   -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
   mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
 }
@@ -211,9 +211,15 @@ body::after {
 .hero { position: relative; }
 .hero h1 {
   background: linear-gradient(93deg, #1d1836 5%, #5b3df0 42%, #008fc7 72%, #d63384 102%);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: headline-pan 8s ease-in-out infinite alternate;
+}
+@keyframes headline-pan {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
 }
 .eyebrow {
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
@@ -261,6 +267,6 @@ body::after {
 ::selection { background: rgba(91, 61, 240, 0.28); }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before { animation: none; }
+  body::before, .hero h1 { animation: none; }
   .card, .product-card, .btn-primary { transition: none; }
 }
