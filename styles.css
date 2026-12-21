@@ -108,14 +108,16 @@ svg.sig { display: block; aspect-ratio: 3764 / 2772; fill: currentColor; overflo
 .product-head { max-width: var(--wrap); margin: 0 auto; }
 /* App icons: the same tiles the apps use, with a soft lift off the night. */
 .app { display: block; border-radius: 22%; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06); }
-.app-row { display: flex; align-items: center; gap: 18px; }
-.app-big { width: clamp(56px, 6vw, 76px); height: auto; aspect-ratio: 1; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 40px rgba(111, 140, 255, 0.18); }
+/* Icon and name read as one lockup: the icon is as tall as the name's capitals. */
+.lockup { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 28px); margin-top: 18px; }
+.product .lockup h2 { margin: 0; min-width: 0; }
+.app-big { flex: none; width: clamp(44px, 8.4vw, 128px); height: auto; aspect-ratio: 1; border-radius: 23%; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 48px rgba(111, 140, 255, 0.2); }
 .status { display: inline-flex; align-items: center; gap: 10px; color: var(--soft); font-size: 15px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.04); }
 .dot.live { background: var(--live); box-shadow: 0 0 12px var(--live); }
 .dot.early { background: var(--early); box-shadow: 0 0 12px var(--early); }
 .product h2 {
-  font-size: clamp(64px, 11vw, 168px); line-height: .92; letter-spacing: -0.045em; margin: 14px 0 0;
+  font-size: clamp(48px, 11vw, 168px); line-height: .92; letter-spacing: -0.045em; margin: 14px 0 0;
   background: linear-gradient(180deg, #fff 30%, #b9c4ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .tagline { font-size: clamp(22px, 2.6vw, 32px); font-weight: 500; letter-spacing: -0.015em; margin-top: 14px; }
