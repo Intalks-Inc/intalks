@@ -168,40 +168,71 @@
 
   // The signature writes itself: each stroke of the pen in the order a hand would write it
   // (the I, then "ntalks" in one line, then the t's crossbar), with a glowing nib at the tip.
+  // It is drawn on a canvas at the screen's full resolution: the pen's band is laid down, then
+  // the logo's own outline is filled inside it, so every edge is the logo's own smooth edge.
   (function write() {
     var pen = document.querySelector(".pen"); if (!pen) return;
-    // Once written (or straight away, for less motion) the masks go: what stays is the logo itself, crisp at any size.
-    function whole() {
-      var layers = pen.querySelectorAll("g[mask]");
-      layers[0].removeAttribute("mask");
-      for (var j = 1; j < layers.length; j++) layers[j].remove();
-      pen.classList.remove("writing");
-    }
-    if (still) { whole(); return; }
-    var strokes = pen.querySelectorAll(".strokes path"), nib = pen.querySelector(".nib");
-    var lens = [], i;
-    for (i = 0; i < strokes.length; i++) {
-      lens[i] = strokes[i].getTotalLength();
-      strokes[i].style.strokeDasharray = lens[i] + " " + lens[i];
-      strokes[i].style.strokeDashoffset = lens[i];
-    }
-    var SPEED = 7600, LIFT = 140, START = 350;  // path units a second; pause between strokes, ms
-    var plan = [], at = START;
-    for (i = 0; i < strokes.length; i++) { var ms = Math.max(260, lens[i] / SPEED * 1000); plan.push([at, ms]); at += ms + LIFT; }
-    var t0 = performance.now();
-    function ease(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
-    function step(now) {
-      var t = now - t0, busy = false;
-      for (var k = 0; k < strokes.length; k++) {
-        var f = Math.min(1, Math.max(0, (t - plan[k][0]) / plan[k][1]));
-        var e = ease(f) * 0.15 + f * 0.85;  // mostly steady, a touch slower at each end
-        strokes[k].style.strokeDashoffset = lens[k] * (1 - e);
-        if (f > 0 && f < 1) { busy = true; var pt = strokes[k].getPointAtLength(lens[k] * e); nib.setAttribute("cx", pt.x); nib.setAttribute("cy", pt.y); }
+    var logo = pen.querySelector(".sig"), cv2 = pen.querySelector(".pen-canvas");
+    var lines = pen.querySelectorAll(".pen-paths path");
+    function whole() { pen.classList.add("done"); pen.classList.remove("ready"); }
+    if (still || !cv2.getContext || !window.Path2D || !window.fetch) { whole(); return; }
+    pen.classList.add("ready");
+    var VB = [88, 320, 3764, 2772];
+    // Where the t's crossbar meets its stem, in logo units: kept clear until the crossbar is written.
+    var L = function (y) { return (526 - (y - 378) * 0.25) * 4; }, R = function (y) { return (544 - (y - 378) * 0.25) * 4; };
+    var bar = [[[458 * 4, 392 * 4], [L(392) - 2, 392 * 4], [L(420) - 2, 420 * 4], [458 * 4, 420 * 4]],
+               [[R(372) + 2, 372 * 4], [606 * 4, 372 * 4], [606 * 4, 404 * 4], [R(404) + 2, 404 * 4]]];
+    fetch(logo.querySelector("use").getAttribute("href").split("#")[0]).then(function (r) { return r.text(); }).then(function (txt) {
+      var doc = new DOMParser().parseFromString(txt, "image/svg+xml");
+      var g = doc.querySelector("#sig g"), shape = [];
+      g.querySelectorAll("path").forEach(function (p) { shape.push(new Path2D(p.getAttribute("d"))); });
+      var m = /translate\(([-\d.]+),([-\d.]+)\)\s*scale\(([-\d.]+),([-\d.]+)\)/.exec(g.getAttribute("transform"));
+      var gt = m ? m.slice(1).map(Number) : [0, 0, 1, 1];
+      var pens = [], lens = [];
+      lines.forEach(function (l, i) { pens.push(new Path2D(l.getAttribute("d"))); lens.push(l.getTotalLength()); });
+      var c = cv2.getContext("2d"), scale = 1, dpr = 1;
+      function fit() {
+        dpr = Math.min(window.devicePixelRatio || 1, 3);
+        var w = cv2.clientWidth, h = cv2.clientHeight;
+        cv2.width = Math.round(w * dpr); cv2.height = Math.round(h * dpr); scale = cv2.width / VB[2];
       }
-      pen.classList.toggle("writing", busy);
-      if (t < at + 120) requestAnimationFrame(step); else whole();
-    }
-    requestAnimationFrame(step);
+      fit(); window.addEventListener("resize", fit);
+      var SPEED = 7600, LIFT = 140, START = 250, plan = [], at = START;
+      lens.forEach(function (len) { var ms = Math.max(260, len / SPEED * 1000); plan.push([at, ms]); at += ms + LIFT; });
+      function ease(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+      var t0 = performance.now();
+      function frame(now) {
+        var t = now - t0, tip = null;
+        c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv2.width, cv2.height);
+        c.setTransform(scale, 0, 0, scale, -VB[0] * scale, -VB[1] * scale);
+        c.globalCompositeOperation = "source-over"; c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = "#fff";
+        for (var k = 0; k < pens.length; k++) {
+          var f = Math.min(1, Math.max(0, (t - plan[k][0]) / plan[k][1])), e = ease(f) * 0.15 + f * 0.85;
+          if (k === pens.length - 1) {  // keep the crossbar's ends clear until it is written
+            c.globalCompositeOperation = "destination-out"; c.fillStyle = "#000";
+            bar.forEach(function (q) { c.beginPath(); c.moveTo(q[0][0], q[0][1]); for (var j = 1; j < q.length; j++) c.lineTo(q[j][0], q[j][1]); c.closePath(); c.fill(); });
+            c.globalCompositeOperation = "source-over";
+          }
+          if (e <= 0) continue;
+          c.lineWidth = +lines[k].getAttribute("data-w");
+          c.setLineDash([lens[k] * e, lens[k] * 2]);
+          c.stroke(pens[k]);
+          if (f > 0 && f < 1) tip = lines[k].getPointAtLength(lens[k] * e);
+        }
+        c.setLineDash([]);
+        // The logo's own outline, filled only where the pen has been.
+        c.globalCompositeOperation = "source-in"; c.fillStyle = "#fff";
+        c.save(); c.translate(gt[0], gt[1]); c.scale(gt[2], gt[3]); shape.forEach(function (p) { c.fill(p); }); c.restore();
+        c.globalCompositeOperation = "source-over";
+        if (tip) {
+          var gl = c.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 120);
+          gl.addColorStop(0, "rgba(255,255,255,0.95)"); gl.addColorStop(0.25, "rgba(190,205,255,0.55)"); gl.addColorStop(1, "rgba(150,170,255,0)");
+          c.fillStyle = gl; c.beginPath(); c.arc(tip.x, tip.y, 120, 0, 6.2832); c.fill();
+        }
+        if (t < at) requestAnimationFrame(frame); else whole();
+      }
+      requestAnimationFrame(frame);
+    }).catch(whole);
   })();
 
   // The bar turns solid once the signature has scrolled away.

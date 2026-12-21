@@ -71,9 +71,16 @@ svg.sig { display: block; aspect-ratio: 3764 / 2772; fill: currentColor; overflo
 }
 .hero-mark { color: #fff; width: min(560px, 78vw); margin: 0 0 18px; }
 .pen { position: relative; display: block; filter: drop-shadow(0 0 28px rgba(111, 140, 255, 0.45)); }
-/* The signature is written by a pen: site.js draws the masked strokes in writing order. */
-.pen .nib { fill: #fff; opacity: 0; filter: drop-shadow(0 0 40px rgba(160, 185, 255, 1)); transition: opacity .3s; }
-.pen.writing .nib { opacity: .9; }
+/* The signature is written by a pen. site.js draws the writing on a canvas at the screen's full
+   resolution, then hands over to the logo itself. Until it does, the logo waits; if scripts never
+   run it shows after a moment anyway. */
+.pen .sig { opacity: 0; animation: pen-show .4s ease 4s forwards; }
+.pen.ready .sig { animation: none; opacity: 0; }
+.pen.done .sig { animation: none; opacity: 1; }
+@keyframes pen-show { to { opacity: 1; } }
+.pen-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pen.done .pen-canvas { display: none; }
+.pen-paths { position: absolute; width: 0; height: 0; overflow: hidden; }
 .hero-line {
   font-size: clamp(24px, 3.4vw, 40px); line-height: 1.18; font-weight: 600; letter-spacing: -0.018em;
   max-width: 21ch; text-wrap: balance;
@@ -205,6 +212,7 @@ svg.sig { display: block; aspect-ratio: 3764 / 2772; fill: currentColor; overflo
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pen .sig { animation: none; opacity: 1; }
   html { scroll-behavior: auto; }
   .hero-line, .hero-sub, .hero-pick { animation: none; opacity: 1; }
   .reveal { opacity: 1; transform: none; transition: none; }
