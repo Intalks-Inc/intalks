@@ -32,7 +32,7 @@
       for (var q = 0; q < many; q++) readers.push({ i: r, at: Math.random() * (W + 300), v: 18 + Math.random() * 70, a: 0.35 + Math.random() * 0.65, len: 24 + Math.random() * 70, beat: Math.random() * 6.28 });
     }
     shuttles = [];
-    for (var k = 0; k < 7; k++) shuttles.push({ i: Math.floor(Math.random() * N), x: Math.random() * W, v: 60 + Math.random() * 90, c: k % DYES.length });
+    for (var k = 0; k < 7; k++) shuttles.push({ i: Math.floor(Math.random() * N), x: Math.random() * W, v: 22 + Math.random() * 20, c: k % DYES.length });
   }
 
   // How much each kind of section fills the screen now.
@@ -52,8 +52,23 @@
 
   function mix(a, b, f) { return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; }
 
+  // One loop only, and movement by the clock rather than by frames, so a fast screen
+  // or a tab that comes back never makes the shuttles race.
+  var looping = false, lastMs = 0;
+  function loop(ms) {
+    if (still || document.hidden) { looping = false; return; }
+    frame(ms);
+    requestAnimationFrame(loop);
+  }
+  function start() {
+    if (looping || still || document.hidden) return;
+    looping = true; lastMs = 0; requestAnimationFrame(loop);
+  }
+
   function frame(ms) {
     var t = ms / 1000;
+    var dt = lastMs ? Math.min(Math.max((ms - lastMs) / 1000, 0), 0.05) : 0;
+    lastMs = ms;
     modes.forEach(function (m) { weight[m] += (want[m] - weight[m]) * (still ? 1 : 0.05); });
     sx += (px - sx) * 0.12; sy += (py - sy) * 0.12;
     var wf = weight.flow, wg = weight.grid, ww = weight.weave, wq = weight.still;
@@ -136,7 +151,7 @@
     if (ww > 0.04) {
       for (var k = 0; k < shuttles.length; k++) {
         var sh = shuttles[k];
-        if (!still) sh.x += sh.v / 60;
+        if (!still) sh.x += sh.v * dt;
         if (sh.x > W + 40) { sh.x = -40; sh.i = Math.floor(Math.random() * N); }
         var fy = (sh.i + 0.5) / N * H, ev = (sh.i % 2) ? 1 : -1;
         var sy2 = fy + Math.cos(Math.PI * (sh.x / warp - 0.5)) * ev * (H / N) * 0.32;
@@ -154,7 +169,6 @@
     v.addColorStop(0, "rgba(6,9,24,0)"); v.addColorStop(1, "rgba(6,9,24,0.85)");
     g.fillStyle = v; g.fillRect(0, 0, W, H);
 
-    if (!still && !document.hidden) requestAnimationFrame(frame);
   }
 
   function redrawStill() { if (still) { measure(); frame(9000); } }
@@ -163,8 +177,8 @@
   window.addEventListener("scroll", function () { measure(); bar(); redrawStill(); }, { passive: true });
   window.addEventListener("pointermove", function (e) { px = e.clientX; py = e.clientY; if (sx < -9000) { sx = px; sy = py; } }, { passive: true });
   document.documentElement.addEventListener("pointerleave", function () { px = py = -9999; });
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && !still) requestAnimationFrame(frame); });
-  if (still) frame(9000); else requestAnimationFrame(frame);
+  document.addEventListener("visibilitychange", start);
+  if (still) frame(9000); else start();
 
   // The signature writes itself: each stroke of the pen in the order a hand would write it
   // (the I, then "ntalks" in one line, then the t's crossbar), with a glowing nib at the tip.
