@@ -1,7 +1,7 @@
 /* Intalks Inc. — the page's moving background and its few controls.
    The background is a loom of light: threads that flow like silk at the top,
-   straighten into a measured grid beside PartSmith (a scan line reads across
-   them like a datasheet), and weave over and under in dyed colours beside
+   straighten into a measured grid beside PartSmith (points of light read along
+   them at their own pace, like values found on a datasheet), and weave over and under in dyed colours beside
    NightLoom. The pointer parts the threads. Nothing moves for people who ask
    their system for less motion. */
 (function () {
@@ -15,7 +15,7 @@
   var modes = ["flow", "grid", "weave", "still"];
   var weight = { flow: 1, grid: 0, weave: 0, still: 0 }, want = { flow: 1, grid: 0, weave: 0, still: 0 };
   var px = -9999, py = -9999, sx = -9999, sy = -9999;
-  var stars = [], shuttles = [];
+  var stars = [], shuttles = [], readers = [];
 
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -25,6 +25,12 @@
     STEP = W < 700 ? 18 : 14;
     stars = [];
     for (var i = 0; i < Math.round(W * H / 16000); i++) stars.push([Math.random() * W, Math.random() * H, Math.random() * 6.28, 0.3 + Math.random() * 0.9]);
+    // Readers: a few points on each grid thread, each with its own pace, start and brightness.
+    readers = [];
+    for (var r = 0; r < N; r++) {
+      var many = Math.random() < 0.55 ? 1 : (Math.random() < 0.5 ? 0 : 2);
+      for (var q = 0; q < many; q++) readers.push({ i: r, at: Math.random() * (W + 300), v: 18 + Math.random() * 70, a: 0.35 + Math.random() * 0.65, len: 24 + Math.random() * 70, beat: Math.random() * 6.28 });
+    }
     shuttles = [];
     for (var k = 0; k < 7; k++) shuttles.push({ i: Math.floor(Math.random() * N), x: Math.random() * W, v: 60 + Math.random() * 90, c: k % DYES.length });
   }
@@ -66,7 +72,7 @@
     g.globalAlpha = 1;
     g.globalCompositeOperation = "lighter";
 
-    var warp = W < 700 ? 44 : 64, scan = ((t * 140) % (W + 500)) - 250;
+    var warp = W < 700 ? 44 : 64;
     var cols = Math.ceil(W / STEP) + 1;
 
     // Warp threads: vertical, seen in the grid and the cloth.
@@ -109,13 +115,21 @@
       g.stroke();
     }
 
-    // Grid: a scan line reads across, marking where it crosses each thread.
+    // Grid: points of light read along the threads, each at its own pace, with a short trail.
     if (wg > 0.04) {
-      var grad = g.createLinearGradient(scan - 90, 0, scan + 20, 0);
-      grad.addColorStop(0, "rgba(111,140,255,0)"); grad.addColorStop(1, "rgba(111,140,255," + (0.16 * wg).toFixed(3) + ")");
-      g.fillStyle = grad; g.fillRect(scan - 90, 0, 110, H);
-      g.fillStyle = "rgba(63,210,166," + (0.85 * wg).toFixed(3) + ")";
-      for (var j = 0; j < N; j += 2) { var yy = (j + 0.5) / N * H; if (((j * 7919) % 5) !== 0) g.fillRect(scan + 16, yy - 1.5, 3, 3); }
+      for (var j = 0; j < readers.length; j++) {
+        var rd = readers[j];
+        var rx = ((rd.at + t * rd.v) % (W + 300)) - 150;
+        var ry = (rd.i + 0.5) / N * H + 1.2 * Math.sin(rx * 0.01 + t + rd.i);
+        var ddx = rx - sx, ddy = ry - sy, rd2 = ddx * ddx + ddy * ddy;
+        if (rd2 < 90000) ry += ddy * 1.6 * Math.exp(-rd2 / 14000);
+        var lit = wg * rd.a * (0.65 + 0.35 * Math.sin(t * 1.7 + rd.beat));
+        var trail = g.createLinearGradient(rx - rd.len, 0, rx, 0);
+        trail.addColorStop(0, "rgba(111,140,255,0)"); trail.addColorStop(1, "rgba(120,190,255," + (0.5 * lit).toFixed(3) + ")");
+        g.fillStyle = trail; g.fillRect(rx - rd.len, ry - 0.75, rd.len, 1.5);
+        g.fillStyle = "rgba(170,215,255," + lit.toFixed(3) + ")";
+        g.beginPath(); g.arc(rx, ry, 1.6 + rd.a * 0.9, 0, 6.283); g.fill();
+      }
     }
 
     // Weave: shuttles carry a bright point along their thread.
