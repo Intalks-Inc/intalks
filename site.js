@@ -166,6 +166,36 @@
   document.addEventListener("visibilitychange", function () { if (!document.hidden && !still) requestAnimationFrame(frame); });
   if (still) frame(9000); else requestAnimationFrame(frame);
 
+  // The signature writes itself: each stroke of the pen in the order a hand would write it
+  // (the I, then "ntalks" in one line, then the t's crossbar), with a glowing nib at the tip.
+  (function write() {
+    var pen = document.querySelector(".pen"); if (!pen || still) return;
+    var strokes = pen.querySelectorAll(".strokes path"), nib = pen.querySelector(".nib");
+    var lens = [], i;
+    for (i = 0; i < strokes.length; i++) {
+      lens[i] = strokes[i].getTotalLength();
+      strokes[i].style.strokeDasharray = lens[i] + " " + lens[i];
+      strokes[i].style.strokeDashoffset = lens[i];
+    }
+    var SPEED = 7600, LIFT = 140, START = 350;  // path units a second; pause between strokes, ms
+    var plan = [], at = START;
+    for (i = 0; i < strokes.length; i++) { var ms = Math.max(260, lens[i] / SPEED * 1000); plan.push([at, ms]); at += ms + LIFT; }
+    var t0 = performance.now();
+    function ease(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+    function step(now) {
+      var t = now - t0, busy = false;
+      for (var k = 0; k < strokes.length; k++) {
+        var f = Math.min(1, Math.max(0, (t - plan[k][0]) / plan[k][1]));
+        var e = ease(f) * 0.15 + f * 0.85;  // mostly steady, a touch slower at each end
+        strokes[k].style.strokeDashoffset = lens[k] * (1 - e);
+        if (f > 0 && f < 1) { busy = true; var pt = strokes[k].getPointAtLength(lens[k] * e); nib.setAttribute("cx", pt.x); nib.setAttribute("cy", pt.y); }
+      }
+      pen.classList.toggle("writing", busy);
+      if (t < at + 200) requestAnimationFrame(step); else pen.classList.remove("writing");
+    }
+    requestAnimationFrame(step);
+  })();
+
   // The bar turns solid once the signature has scrolled away.
   var barEl = document.querySelector(".bar");
   function bar() { barEl.classList.toggle("solid", window.scrollY > window.innerHeight * 0.55); }
