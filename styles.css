@@ -176,18 +176,23 @@ svg.sig { display: block; aspect-ratio: 3764 / 2772; fill: currentColor; overflo
 
 /* ---------- contact form ---------- */
 .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(3, 5, 14, 0.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.modal-card { position: relative; width: min(520px, 100%); max-height: 92vh; overflow: auto; background: #0c1130; border: 1px solid var(--line); border-radius: 20px; padding: 32px; }
-.modal-card h2 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: 18px; }
-.modal-close { position: absolute; top: 14px; right: 16px; font-size: 26px; line-height: 1; background: none; border: 0; color: var(--soft); cursor: pointer; }
-.form { display: grid; gap: 6px; }
-.form label { font-size: 14px; color: var(--soft); margin-top: 8px; }
+/* The card never grows past the window: if the fields don't fit they scroll, and Send stays in view. */
+.modal-card { position: relative; width: min(560px, 100%); max-height: calc(100vh - 32px); max-height: calc(100svh - 32px); display: flex; flex-direction: column; background: #0c1130; border: 1px solid var(--line); border-radius: 20px; padding: 26px 28px 22px; }
+.modal-card h2 { font-size: 24px; letter-spacing: -0.02em; margin-bottom: 10px; flex: none; }
+.modal-close { position: absolute; top: 12px; right: 14px; width: 40px; height: 40px; font-size: 26px; line-height: 1; background: none; border: 0; color: var(--soft); cursor: pointer; }
+.form { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.form-fields { display: grid; gap: 4px; overflow-y: auto; min-height: 0; padding: 2px; margin: -2px; }
+.form label { display: block; font-size: 14px; color: var(--soft); margin: 8px 0 4px; }
 .form label span { color: var(--faint); }
 .form input, .form select, .form textarea {
-  font: inherit; color: var(--ink); background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%;
+  font: inherit; font-size: 16px; color: var(--ink); background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; width: 100%;
 }
+.form textarea { resize: vertical; min-height: 88px; }
 .form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--blue); }
-.form .btn { margin-top: 16px; justify-self: start; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.form-foot { flex: none; padding-top: 16px; display: flex; justify-content: flex-end; }
+@media (max-width: 520px) { .pair { grid-template-columns: 1fr; } .modal-card { padding: 22px 18px 18px; } .form-foot .btn { width: 100%; } }
 .honeypot { position: absolute; left: -9999px; }
 
 /* ---------- smaller screens ---------- */

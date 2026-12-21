@@ -126,6 +126,7 @@
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://intalks.com/#contact">
       <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-fields">
       <label for="cf-topic">About</label>
       <select id="cf-topic" name="topic">
         <option>PartSmith</option>
@@ -133,15 +134,16 @@
         <option>A commercial licence</option>
         <option>Something else</option>
       </select>
-      <label for="cf-name">Your name</label>
-      <input id="cf-name" type="text" name="name" autocomplete="name" required>
-      <label for="cf-email">Your email</label>
-      <input id="cf-email" type="email" name="email" autocomplete="email" required>
+      <div class="pair">
+        <div><label for="cf-name">Your name</label><input id="cf-name" type="text" name="name" autocomplete="name" required></div>
+        <div><label for="cf-email">Your email</label><input id="cf-email" type="email" name="email" autocomplete="email" required></div>
+      </div>
       <label for="cf-org">Organization <span>(optional)</span></label>
       <input id="cf-org" type="text" name="organization" autocomplete="organization">
       <label for="cf-message">Message</label>
-      <textarea id="cf-message" name="message" rows="5" required></textarea>
-      <button type="submit" class="btn btn-solid">Send message</button>
+      <textarea id="cf-message" name="message" rows="4" required></textarea>
+      </div>
+      <div class="form-foot"><button type="submit" class="btn btn-solid">Send message</button></div>
     </form>
   </div>
 </div>
