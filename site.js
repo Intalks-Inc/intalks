@@ -169,7 +169,15 @@
   // The signature writes itself: each stroke of the pen in the order a hand would write it
   // (the I, then "ntalks" in one line, then the t's crossbar), with a glowing nib at the tip.
   (function write() {
-    var pen = document.querySelector(".pen"); if (!pen || still) return;
+    var pen = document.querySelector(".pen"); if (!pen) return;
+    // Once written (or straight away, for less motion) the masks go: what stays is the logo itself, crisp at any size.
+    function whole() {
+      var layers = pen.querySelectorAll("g[mask]");
+      layers[0].removeAttribute("mask");
+      for (var j = 1; j < layers.length; j++) layers[j].remove();
+      pen.classList.remove("writing");
+    }
+    if (still) { whole(); return; }
     var strokes = pen.querySelectorAll(".strokes path"), nib = pen.querySelector(".nib");
     var lens = [], i;
     for (i = 0; i < strokes.length; i++) {
@@ -191,7 +199,7 @@
         if (f > 0 && f < 1) { busy = true; var pt = strokes[k].getPointAtLength(lens[k] * e); nib.setAttribute("cx", pt.x); nib.setAttribute("cy", pt.y); }
       }
       pen.classList.toggle("writing", busy);
-      if (t < at + 200) requestAnimationFrame(step); else pen.classList.remove("writing");
+      if (t < at + 120) requestAnimationFrame(step); else whole();
     }
     requestAnimationFrame(step);
   })();
