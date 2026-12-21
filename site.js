@@ -187,6 +187,12 @@
     document.querySelectorAll("section[id]").forEach(function (s) { where.observe(s); });
   }
 
+  // No right-click menu, copying or dragging pictures, except in the contact form's own fields.
+  function inForm(e) { return e.target && e.target.closest && e.target.closest(".form"); }
+  ["contextmenu", "copy", "cut", "dragstart", "selectstart"].forEach(function (type) {
+    document.addEventListener(type, function (e) { if (!inForm(e)) e.preventDefault(); });
+  });
+
   // Contact form in a dialog; a button can choose its subject.
   var modal = document.getElementById("contact-modal"), topic = document.getElementById("cf-topic"), opener = null;
   function open(e) {
