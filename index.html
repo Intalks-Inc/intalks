@@ -3,241 +3,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Intalks Inc. · HQ10, Version, Koiq, Oviano and Meridian</title>
-<meta name="description" content="Intalks Inc. builds HQ10, the operating system for distributed companies, Version, the browser word processor for long, serious documents, Koiq, your private newspaper, Oviano, an intelligence terminal for the knowledge economy, and Meridian, a graph of industrial products.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<title>Intalks Inc. · PartSmith and NightLoom</title>
+<meta name="description" content="Intalks Inc. makes PartSmith, which finds real parts and quotes the maker's datasheet for every value, and NightLoom, which turns a lab's spare computers into one compute grid that works through the night. Made in Toronto, Canada.">
+<meta name="theme-color" content="#060918">
+<meta property="og:title" content="Intalks Inc. · PartSmith and NightLoom">
+<meta property="og:description" content="Software for engineers and labs, made in Toronto.">
+<meta property="og:image" content="https://intalks.com/assets/nightloom-devices.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<canvas id="loom" aria-hidden="true"></canvas>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top">Intalks <span>Inc.</span></a>
-    <nav class="nav">
-      <a href="#products">Products</a>
-      <a class="nav-cta" href="#contact" data-open-contact>Contact</a>
-    </nav>
-  </div>
+<header class="bar">
+  <a class="bar-logo" href="#top" aria-label="Intalks Inc., back to the top"><svg class="sig" aria-hidden="true"><use href="assets/intalks.svg#sig"/></svg></a>
+  <nav aria-label="Sections">
+    <a href="#partsmith">PartSmith</a>
+    <a href="#nightloom">NightLoom</a>
+    <a href="#licensing">Licensing</a>
+    <button type="button" class="bar-cta" data-open-contact>Contact</button>
+  </nav>
 </header>
 
 <main id="top">
-
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Intalks Inc. &middot; Toronto, Canada</p>
-      <h1>The office, the editor, the newspaper, the terminal, the catalogue.</h1>
-      <p class="lede">Intalks Inc. builds five products. <strong>HQ10</strong> for distributed companies. <strong>Version</strong> for long documents. <strong>Koiq</strong> for readers. <strong>Oviano</strong> for the knowledge economy. And <strong>Meridian</strong> for industrial products.</p>
-    </div>
+  <section class="hero" data-mode="flow">
+    <h1 class="hero-mark">
+      <span class="hide">Intalks Inc.</span>
+      <span class="pen" aria-hidden="true"><svg class="sig"><use href="assets/intalks.svg#sig"/></svg></span>
+    </h1>
+    <p class="hero-line">Software that reads the source, and keeps working after you&rsquo;ve gone home.</p>
+    <p class="hero-sub">Two products for engineers and labs, envisioned and developed in Toronto, Canada.</p>
+    <ul class="hero-pick" aria-label="Products">
+      <li><a href="#partsmith"><b>PartSmith</b><span>Describe a part. Get a sourced shortlist.</span></a></li>
+      <li><a href="#nightloom"><b>NightLoom</b><span>Spare computers, woven into one.</span></a></li>
+    </ul>
   </section>
 
-  <section id="products" class="section">
-    <div class="wrap">
-      <h2>Products</h2>
-      <div class="tab-bar" role="tablist" aria-label="Products">
-        <button class="tab-btn" role="tab" id="tab-hq10" aria-controls="panel-hq10" aria-selected="true" data-tab="hq10">HQ10</button>
-        <button class="tab-btn" role="tab" id="tab-version" aria-controls="panel-version" aria-selected="false" data-tab="version">Version</button>
-        <button class="tab-btn" role="tab" id="tab-koiq" aria-controls="panel-koiq" aria-selected="false" data-tab="koiq">Koiq</button>
-        <button class="tab-btn" role="tab" id="tab-oviano" aria-controls="panel-oviano" aria-selected="false" data-tab="oviano">Oviano</button>
-        <button class="tab-btn" role="tab" id="tab-meridian" aria-controls="panel-meridian" aria-selected="false" data-tab="meridian">Meridian</button>
+  <section class="product" id="partsmith" data-mode="grid" aria-labelledby="ps-h">
+    <div class="product-head">
+      <p class="status"><i class="dot live"></i>Public beta · web, Mac and iPhone</p>
+      <h2 id="ps-h">PartSmith</h2>
+      <p class="tagline">Describe a part. Get a sourced shortlist.</p>
+      <p class="lede">Say what you need in your own words, with your numbers. PartSmith finds real parts, reads each maker&rsquo;s datasheet and ranks the parts against your requirements, quoting the page every value came from.</p>
+    </div>
+    <figure class="shot">
+      <picture>
+        <source type="image/webp" srcset="assets/partsmith-devices-1200.webp 1200w, assets/partsmith-devices.webp 2400w" sizes="(max-width: 900px) 100vw, 1280px">
+        <img src="assets/partsmith-devices.png" width="2400" height="1287" loading="lazy" decoding="async" alt="PartSmith on an iMac, a MacBook, an iPad and two iPhones, showing a search for an N-channel MOSFET: four must-have requirements, an at-a-glance summary and a trade study of parts with scores and evidence bars.">
+      </picture>
+    </figure>
+    <ul class="facts">
+      <li><b>Missing beats wrong</b><span>A value it can&rsquo;t confirm on a page is shown as not found. It is never guessed.</span></li>
+      <li><b>Maker&rsquo;s page first</b><span>Datasheets come before shops, and every number links to its quote.</span></li>
+      <li><b>Scored in plain code</b><span>Units are converted and must-haves weigh most. A model reads; code decides.</span></li>
+      <li><b>Private if you want</b><span>Models can run on your own Mac, so your requirements stay with you. Keys are optional.</span></li>
+    </ul>
+  </section>
+
+  <section class="product" id="nightloom" data-mode="weave" aria-labelledby="nl-h">
+    <div class="product-head">
+      <p class="status"><i class="dot early"></i>Early release · Mac, Windows and Linux</p>
+      <h2 id="nl-h">NightLoom</h2>
+      <p class="tagline">Spare computers, woven into one.</p>
+      <p class="lede">A lab&rsquo;s computers sit idle every night. NightLoom joins them with a code into one polite compute grid: it books nights, runs the work while people are away, steps aside when someone sits down, and draws a plot for every problem.</p>
+    </div>
+    <figure class="shot">
+      <picture>
+        <source type="image/webp" srcset="assets/nightloom-devices-1200.webp 1200w, assets/nightloom-devices.webp 2400w" sizes="(max-width: 900px) 100vw, 1280px">
+        <img src="assets/nightloom-devices.png" width="2400" height="1395" loading="lazy" decoding="async" alt="NightLoom on an iMac, a MacBook, an iPad and an iPhone: six lab computers weaving a heater-plate study, the queue of runs, the calendar of booked nights and the phone view of the lab.">
+      </picture>
+    </figure>
+    <ul class="facts">
+      <li><b>Join with a code</b><span>A Master and its Workers, across a room or across cities, over Wi-Fi or the internet.</span></li>
+      <li><b>Polite by design</b><span>It works while people are logged off and gives a computer back the moment someone needs it.</span></li>
+      <li><b>One run or a hundred</b><span>Sweeps, searches for the best design, queues, booked nights and a standby Master.</span></li>
+      <li><b>Lend to another lab</b><span>When your lab is idle, a lab you trust can borrow its spare power. Your work always comes first.</span></li>
+    </ul>
+  </section>
+
+  <section class="licensing" id="licensing" data-mode="still" aria-labelledby="lic-h">
+    <svg class="sig watermark" aria-hidden="true"><use href="assets/intalks.svg#sig"/></svg>
+    <h2 id="lic-h">Free for research. Licensed for business.</h2>
+    <div class="lic-cols">
+      <div>
+        <h3>Noncommercial use</h3>
+        <p>PartSmith and NightLoom each come under their own Community Licence, based on the PolyForm Noncommercial License 1.0.0. Students, researchers, universities, public research labs, charities and government may use, change and share them, whatever their funding.</p>
       </div>
-
-      <section class="tab-panel" id="panel-hq10" role="tabpanel" aria-labelledby="tab-hq10">
-        <p class="tag">First product</p>
-        <h2>HQ10, an operating system for distributed companies</h2>
-        <p class="section-lede">The office map is still the front door. Behind it sits the whole company, in three layers.</p>
-        <div class="cards">
-          <article class="card">
-            <h3>1. The place</h3>
-            <p><strong>Paper</strong> is the morning briefing. <strong>Space</strong> is the floor plan. <strong>Street</strong> is the whole company at a glance. Every office sits on its own block, in local time, with lit windows, live meetings, and a plaza for town halls. Click-to-call anyone, knock when they're busy, or join a room. No competitor has this. It is the part people remember.</p>
-          </article>
-          <article class="card">
-            <h3>2. The systems</h3>
-            <p>Behind the map are the tools a company otherwise spreads across a dozen apps, each with one source of truth, so nothing disagrees.</p>
-          </article>
-          <article class="card">
-            <h3>3. The intelligence</h3>
-            <p>One assistant, <strong>Iris</strong>, sits on top of everything. She briefs you, and answers "who's free, what did we decide, what's waiting on me" the same way everywhere. She can book, message and schedule, once you confirm.</p>
-          </article>
-        </div>
-        <p class="pitch-line">Gather's sense of place, plus Notion and Linear's memory, plus a chief of staff. A remote or multi-office company can replace the glue between the tools it already pays for. Built for founders, ops leads and chiefs of staff who feel their company has lost its office.</p>
-        <p class="pricing-line">Free for up to 10 people. Team plans from $12 per member per month, billed annually. Guests are free, and AI agents get their own desks.</p>
-      </section>
-
-      <section class="tab-panel" id="panel-version" role="tabpanel" aria-labelledby="tab-version" hidden>
-        <p class="tag">Second product</p>
-        <h2>Version. The plugin-first text editor</h2>
-        <p class="section-lede">In Word on the web, the default editing view hides footnotes, margins and headers. In Google Docs' pageless format, page numbers, headers, footers, watermarks and columns disappear. Version keeps the whole page in front of you while you write.</p>
-        <div class="cards">
-          <article class="card">
-            <h3>The real page, while you edit</h3>
-            <p>Footnotes sit at the foot of the page, margins and headers stay where they belong, and page numbers are always visible, because a serious document is a page, not an endless scroll.</p>
-          </article>
-          <article class="card">
-            <h3>Built for theses and books</h3>
-            <p>Cover pages, tables of contents, citations and footnotes are first-class parts of the document, not afterthoughts. This is a tool for work that runs to hundreds of pages.</p>
-          </article>
-          <article class="card">
-            <h3>Word files, intact</h3>
-            <p>Documents go in and out as Word files without losing their structure, and every version of your work is kept as you write. Calm and fast like a writing app, exact like a typesetter.</p>
-          </article>
-        </div>
-        <p class="pitch-line">The page you print is the page you see. What makes Version one of a kind is underneath, in an architecture where new capabilities plug in as modules instead of being bolted on.</p>
-      </section>
-
-      <section class="tab-panel" id="panel-koiq" role="tabpanel" aria-labelledby="tab-koiq" hidden>
-        <p class="tag">Third product</p>
-        <h2>Koiq. Your private newspaper</h2>
-        <p class="section-lede">Made from free public sources and run on your own computer. Name any subject and Koiq prints a paper for it every day.</p>
-        <div class="cards">
-          <article class="card">
-            <h3>Topics and papers</h3>
-            <p>Name any subject. A crawler searches the internet for feeds about it, reads each one to check it is really on topic, follows the best, and prints a paper set like a real broadsheet, with repeats removed and every story credited.</p>
-          </article>
-          <article class="card">
-            <h3>Newsstand and source library</h3>
-            <p>Six newspaper designs, from a blackletter broadsheet to a red-top tabloid, with back issues and read-aloud. Behind them sits a library of about 900 well-known feeds, each one checked to be alive.</p>
-          </article>
-          <article class="card">
-            <h3>Knowledge graph</h3>
-            <p>A live map of the people, organisations, places and ideas in your stories and how they connect, with every link traceable to its story. AI summaries are checked against each story's own figures and names.</p>
-          </article>
-        </div>
-        <p class="pitch-line">Koiq runs entirely on your own computer and your data stays yours. Papers can post themselves to Bluesky, Mastodon, Telegram or Discord on a daily schedule.</p>
-      </section>
-
-      <section class="tab-panel" id="panel-oviano" role="tabpanel" aria-labelledby="tab-oviano" hidden>
-        <p class="tag">Fourth product</p>
-        <h2>Oviano. An intelligence terminal for the knowledge economy</h2>
-        <p class="section-lede">Oviano joins research, funding, talent, companies, policy and media into one graph of organisations. It shows who starts the stories, who funds and carries them, and how fast they spread.</p>
-        <div class="cards">
-          <article class="card">
-            <h3>Profiles for every buyer</h3>
-            <p>One store, arranged around the question each buyer brings. A terminal for analysts, research intelligence for research offices and funders, a venture scout for spinouts and IP, and desks for climate and policy evidence, talent and skills, funding and tenders, and narrative teams.</p>
-          </article>
-          <article class="card">
-            <h3>Themes, citations and scenarios</h3>
-            <p>Every subject becomes a page of its own, with milestones, a calendar and the latest items as they land. Citation analysis runs on open data, and the Scenario Lab simulates how real organisations react when the world changes.</p>
-          </article>
-          <article class="card">
-            <h3>Runs on your own computer</h3>
-            <p>Everything runs locally, in plain Python and SQLite with a vanilla JavaScript front end. There are no build steps and no external services beyond the public sources it reads.</p>
-          </article>
-        </div>
-        <p class="pitch-line">Oviano watches the whole knowledge economy at once, so a story can be followed from the lab to the funder to the front page.</p>
-      </section>
-
-      <section class="tab-panel" id="panel-meridian" role="tabpanel" aria-labelledby="tab-meridian" hidden>
-        <p class="tag">Fifth product</p>
-        <h2>Meridian. A graph of industrial products</h2>
-        <p class="section-lede">Meridian is built only from sources that can be cited. Maker catalogues, the size tables of the standards that define generic parts, and public registries. Every value links to the page or file it was read from. There are no scores, no demo records and no invented prices.</p>
-        <div class="cards">
-          <article class="card">
-            <h3>Four ways in</h3>
-            <p>Come in by company, by catalogue, by thread, or by requirement. Ask for every screw that uses an M6 thread, or every bearing whose published rating life meets your target, and Meridian computes the answer from the makers' own values.</p>
-          </article>
-          <article class="card">
-            <h3>The Atlas and the library</h3>
-            <p>The Atlas maps the whole catalogue, showing how many companies make or offer each type. The library links makers' own catalogues, datasheets and manuals at the source. Nothing is copied, and every source is reviewed before it is used.</p>
-          </article>
-          <article class="card">
-            <h3>Launch</h3>
-            <p>The Launch workspace turns a business idea into a plan. Supplier networks ranked your way, sourcing and inventory plans, unit economics and a twelve month cash view, all built from the graph.</p>
-          </article>
-        </div>
-        <p class="pitch-line">Registers and regulators add companies and certified products at world scale, from ENERGY STAR and the FDA to company registers across some two hundred countries.</p>
-      </section>
-
+      <div>
+        <h3>Commercial use</h3>
+        <p>Using either product in or for a business, or in something that is sold, needs a separate licence from Intalks Inc., which holds the exclusive commercial licensing rights. A commercial licence can also cover support and private changes.</p>
+        <button type="button" class="btn" data-open-contact data-topic="A commercial licence">Ask for a commercial licence</button>
+      </div>
     </div>
   </section>
 
-  <section id="contact" class="section section-alt">
-    <div class="wrap contact-band">
-      <h2>Contact Intalks</h2>
-      <p>HQ10 is opening to its first offices. Version is in active development. Oviano, Meridian and Koiq run on your own computer today. If any of them sounds like your team, send us a message.</p>
-      <button type="button" class="btn btn-primary" data-open-contact>Send us a message</button>
-    </div>
+  <section class="contact" id="contact" data-mode="still">
+    <h2>Talk to us</h2>
+    <p>Early access, a licence, or a lab that wants to try NightLoom. Tell us what you&rsquo;re working on.</p>
+    <button type="button" class="btn btn-solid" data-open-contact>Send us a message</button>
   </section>
-
 </main>
 
-<div class="modal-overlay" id="contact-modal" hidden>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+<footer class="foot">
+  <svg class="foot-logo" role="img" aria-label="Intalks, www.intalks.com"><use href="assets/intalks.svg#logo"/></svg>
+  <div class="foot-text">
+    <p class="rights">&copy; 2026 Intalks Inc. All rights reserved.</p>
+    <p>Intalks Inc. &middot; Toronto, Ontario, Canada</p>
+    <p class="fine">PartSmith and NightLoom are Copyright &copy; 2026 Kapil Narwal and available under their Community Licences for noncommercial use. Exclusive commercial licensing rights are held by Intalks Inc. Both are provided without warranty.</p>
+  </div>
+</footer>
+
+<div class="modal" id="contact-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="contact-title">
     <button type="button" class="modal-close" data-close-contact aria-label="Close">&times;</button>
-    <h2 id="contact-modal-title">Contact Intalks</h2>
-    <p class="modal-lede">Tell us which product sounds like your team, and what you are working on.</p>
-    <form class="contact-form" action="https://formsubmit.co/dr.k.narwal@gmail.com" method="POST">
+    <h2 id="contact-title">Contact Intalks</h2>
+    <form class="form" action="https://formsubmit.co/dr.k.narwal@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New message from the Intalks Inc. website">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://intalks.com/#contact">
-      <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off">
+      <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="cf-topic">About</label>
+      <select id="cf-topic" name="topic">
+        <option>PartSmith</option>
+        <option>NightLoom</option>
+        <option>A commercial licence</option>
+        <option>Something else</option>
+      </select>
       <label for="cf-name">Your name</label>
-      <input id="cf-name" type="text" name="name" required>
+      <input id="cf-name" type="text" name="name" autocomplete="name" required>
       <label for="cf-email">Your email</label>
-      <input id="cf-email" type="email" name="email" required>
+      <input id="cf-email" type="email" name="email" autocomplete="email" required>
       <label for="cf-org">Organization <span>(optional)</span></label>
-      <input id="cf-org" type="text" name="organization">
+      <input id="cf-org" type="text" name="organization" autocomplete="organization">
       <label for="cf-message">Message</label>
       <textarea id="cf-message" name="message" rows="5" required></textarea>
-      <button type="submit" class="btn btn-primary">Send message</button>
+      <button type="submit" class="btn btn-solid">Send message</button>
     </form>
   </div>
 </div>
 
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <p>&copy; 2026 Intalks Inc. &middot; Toronto, Ontario, Canada</p>
-    <p><a href="#contact" data-open-contact>Contact</a></p>
-  </div>
-</footer>
-
-<script>
-(function () {
-  var buttons = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
-  var panels = {};
-  buttons.forEach(function (btn) {
-    panels[btn.getAttribute("data-tab")] = document.getElementById("panel-" + btn.getAttribute("data-tab"));
-  });
-  function activate(name, updateHash) {
-    if (!panels[name]) { name = "hq10"; }
-    buttons.forEach(function (btn) {
-      var active = btn.getAttribute("data-tab") === name;
-      btn.setAttribute("aria-selected", active ? "true" : "false");
-      panels[btn.getAttribute("data-tab")].hidden = !active;
-    });
-    if (updateHash) {
-      try { history.replaceState(null, "", "#" + name); } catch (e) {}
-    }
-  }
-  buttons.forEach(function (btn) {
-    btn.addEventListener("click", function () { activate(btn.getAttribute("data-tab"), true); });
-  });
-  var start = (window.location.hash || "").replace("#", "");
-  if (start && panels[start]) { activate(start, false); }
-
-  var modal = document.getElementById("contact-modal");
-  function openContact(event) {
-    if (event) { event.preventDefault(); }
-    modal.hidden = false;
-    var nameField = document.getElementById("cf-name");
-    if (nameField) { nameField.focus(); }
-  }
-  function closeContact() { modal.hidden = true; }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-open-contact]"), function (el) {
-    el.addEventListener("click", openContact);
-  });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-close-contact]"), function (el) {
-    el.addEventListener("click", closeContact);
-  });
-  modal.addEventListener("click", function (event) {
-    if (event.target === modal) { closeContact(); }
-  });
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && !modal.hidden) { closeContact(); }
-  });
-})();
-</script>
-
+<script src="site.js" defer></script>
 </body>
 </html>
