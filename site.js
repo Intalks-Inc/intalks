@@ -205,7 +205,7 @@
         // Surface: a slow swell, crossing the page on a diagonal and rolling towards you.
         var hs = 0;
         if (wsf > 0.01) {
-          hs = 1.0 * Math.sin(x * 0.0024 - f * 6.5 + t * 0.1) + 0.5 * Math.sin(x * 0.0047 + f * 3.1 - t * 0.13) + 0.25 * Math.sin((x - f * 700) * 0.009 + t * 0.15);
+          hs = 1.0 * Math.sin(x * 0.0024 - f * 6.5 + t * 0.06) + 0.5 * Math.sin(x * 0.0047 + f * 3.1 - t * 0.08) + 0.25 * Math.sin((x - f * 700) * 0.009 + t * 0.09);
           surf[c] = hs;
         }
         var ys2 = ybase - hs * amp - (x / W - 0.5) * H * 0.1 * (1 - f);
@@ -254,10 +254,10 @@
     if (wsf > 0.04) {
       for (var q2 = 0; q2 < lights.length; q2++) {
         var lt = lights[q2];
-        if (!still) { lt.x = (lt.x + lt.vx * dt + 1.2) % 1.2 - 0.1; lt.y += lt.vy * dt; if (lt.y < 0.08 || lt.y > 0.95) lt.vy = -lt.vy; }
+        if (!still) { lt.x += lt.vx * dt; if (lt.x < -0.1) lt.x += 1.2; else if (lt.x > 1.1) lt.x -= 1.2; lt.y += lt.vy * dt; if (lt.y < 0.08 || lt.y > 0.95) lt.vy = -lt.vy; }
         var lx = lt.x * W, ly = lt.y * H, ldx = lx - sx, ldy = ly - sy, ld2 = ldx * ldx + ldy * ldy;
         if (ld2 < 90000) ly += ldy * 1.6 * Math.exp(-ld2 / 14000);
-        var la = wsf * lt.a * (0.7 + 0.3 * Math.sin(t * 0.6 + lt.ph)), lr = lt.r * (W < 700 ? 0.7 : 1), lc = lt.c;
+        var la = wsf * lt.a * (0.75 + 0.25 * Math.sin(t * 0.35 + lt.ph)), lr = lt.r * (W < 700 ? 0.7 : 1), lc = lt.c;
         var lg = g.createRadialGradient(lx, ly, 0, lx, ly, lr * 2.2);
         lg.addColorStop(0, "rgba(255,255,255," + (0.55 * la).toFixed(3) + ")");
         lg.addColorStop(0.18, "rgba(" + lc[0] + "," + lc[1] + "," + lc[2] + "," + (0.6 * la).toFixed(3) + ")");
@@ -284,7 +284,7 @@
         // The pointer parts the threads, and the shuttles on them move with them, as the points do beside PartSmith.
         var pdx = sh.x - sx, pdy = sy2 - sy, pd2 = pdx * pdx + pdy * pdy;
         if (pd2 < 90000) sy2 += pdy * 1.6 * Math.exp(-pd2 / 14000);
-        var dd = DYES[sh.c], glow = g.createRadialGradient(sh.x, sy2, 0, sh.x, sy2, 26), a = Math.min(1, ws) * (k < WRITERS ? 1 - 0.35 * wr : 1 - wr); // fewer, softer shuttles while writing
+        var dd = DYES[sh.c], glow = g.createRadialGradient(sh.x, sy2, 0, sh.x, sy2, 26), a = Math.min(1, ws) * (k < WRITERS ? 1 - 0.35 * wr : 1 - wr) * Math.pow(1 - Math.min(1, wsf), 3); // fewer, softer shuttles while writing
         glow.addColorStop(0, "rgba(255,255,255," + (0.9 * a).toFixed(3) + ")");
         glow.addColorStop(0.25, "rgba(" + dd[0] + "," + dd[1] + "," + dd[2] + "," + (0.55 * a).toFixed(3) + ")");
         glow.addColorStop(1, "rgba(0,0,0,0)");
