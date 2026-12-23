@@ -2,7 +2,8 @@
    The background is a loom of light: threads that flow like silk at the top,
    straighten into a measured grid beside PartSmith (points of light read along
    them at their own pace, like values found on a datasheet), and weave over and under in dyed colours beside
-   NightLoom. The pointer parts the threads. Nothing moves for people who ask
+   NightLoom, and lie down as ruled lines beside Version, where a caret writes words of light that
+   slowly fade. The pointer parts the threads. Nothing moves for people who ask
    their system for less motion. */
 (function () {
   "use strict";
@@ -12,10 +13,13 @@
   var W = 0, H = 0, dpr = 1, N = 0, STEP = 14;
   var DYES = [[58, 86, 183], [200, 69, 47], [47, 143, 118], [217, 154, 23], [138, 74, 158], [75, 154, 201], [184, 55, 95], [124, 154, 45]];
   var BLUE = [111, 140, 255], PALE = [170, 186, 255];
-  var modes = ["flow", "grid", "weave", "still"];
-  var weight = { flow: 1, grid: 0, weave: 0, still: 0 }, want = { flow: 1, grid: 0, weave: 0, still: 0 };
+  var modes = ["flow", "grid", "weave", "write", "still"];
+  var weight = { flow: 1, grid: 0, weave: 0, write: 0, still: 0 }, want = { flow: 1, grid: 0, weave: 0, write: 0, still: 0 };
+  var INK = [255, 214, 140], CARET = [246, 183, 60];
   var px = -9999, py = -9999, sx = -9999, sy = -9999;
   var stars = [], shuttles = [], readers = [];
+  // Write: one caret types words along the ruled lines; each word is kept with its birth time and fades.
+  var pen = { i: 2, x: 0, gap: 0, word: 0 }, words = [];
 
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -33,7 +37,10 @@
     }
     shuttles = [];
     for (var k = 0; k < 7; k++) shuttles.push({ i: Math.floor(Math.random() * N), x: Math.random() * W, v: 22 + Math.random() * 20, c: k % DYES.length });
+    pen = { i: Math.max(2, Math.round(N * 0.18)), x: margin(), gap: 0, word: 0 }; words = [];
   }
+  // On wide screens the caret writes in the open space to the right of the words; on phones, faintly behind them.
+  function margin() { return W < 1000 ? W * 0.1 : W * 0.6; }
 
   // How much each kind of section fills the screen now.
   function measure() {
@@ -71,7 +78,7 @@
     lastMs = ms;
     modes.forEach(function (m) { weight[m] += (want[m] - weight[m]) * (still ? 1 : 0.05); });
     sx += (px - sx) * 0.12; sy += (py - sy) * 0.12;
-    var wf = weight.flow, wg = weight.grid, ww = weight.weave, wq = weight.still;
+    var wf = weight.flow, wg = weight.grid, ww = weight.weave, wr = weight.write, wq = weight.still;
 
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.globalCompositeOperation = "source-over";
@@ -103,7 +110,7 @@
       var f = (i + 0.5) / N, even = (i % 2) ? 1 : -1;
       var dye = DYES[i % DYES.length];
       var col = mix(mix(BLUE, PALE, f * 0.6), dye, ww * 0.85);
-      var alpha = (0.26 * wf + 0.16 * wg + 0.28 * ww + 0.07 * wq) * (W < 700 ? 0.7 : 1);
+      var alpha = (0.26 * wf + 0.16 * wg + 0.28 * ww + 0.1 * wr + 0.07 * wq) * (W < 700 ? 0.7 : 1);
       g.lineWidth = 1 + ww * 1.6;
       g.beginPath();
       for (var c = 0; c < cols; c++) {
@@ -120,7 +127,9 @@
         var ph = Math.cos(Math.PI * (x / warp - 0.5)) * even;
         var yw = f * H + ph * (H / N) * 0.32;
         var yq = f * H + 2 * Math.sin(x * 0.004 + t * 0.2 + i);
-        var y = yf * wf + yg * wg + yw * ww + yq * wq;
+        // Write: ruled lines, perfectly still, like a page.
+        var yr = f * H;
+        var y = yf * wf + yg * wg + yw * ww + yr * wr + yq * wq;
         // The pointer parts the threads around it.
         var dx = x - sx, dy = y - sy, d2 = dx * dx + dy * dy;
         if (d2 < 90000) y += dy * 1.6 * Math.exp(-d2 / 14000);
@@ -160,6 +169,41 @@
         glow.addColorStop(0.25, "rgba(" + dd[0] + "," + dd[1] + "," + dd[2] + "," + (0.55 * ww).toFixed(3) + ")");
         glow.addColorStop(1, "rgba(0,0,0,0)");
         g.fillStyle = glow; g.fillRect(sh.x - 26, sy2 - 26, 52, 52);
+      }
+    }
+
+    // Write: words of light along the ruled lines, and a caret that blinks when it pauses.
+    if (wr > 0.04) {
+      var mx = margin();
+      var lineY = function (i) { return (i + 0.5) / N * H; }, right = W < 1000 ? W * 0.9 : W * 0.92, soft = W < 1000 ? 0.3 : 1;
+      if (!still) {
+        if (pen.gap > 0) pen.gap -= dt;
+        else {
+          if (pen.word <= 0) { pen.word = 18 + Math.random() * 70; words.push({ i: pen.i, x0: pen.x, x1: pen.x, born: t }); }
+          var adv = Math.min(pen.word, 90 * dt); pen.x += adv; pen.word -= adv;
+          words[words.length - 1].x1 = pen.x;
+          if (pen.word <= 0) { pen.x += 9; pen.gap = Math.random() < 0.12 ? 0.9 + Math.random() * 0.8 : 0.08 + Math.random() * 0.2; }
+          if (pen.x > right) { pen.x = mx; pen.i += 2; pen.gap = 0.5; if (pen.i >= Math.round(N * 0.8)) pen.i = Math.max(2, Math.round(N * 0.18)); }
+        }
+      } else if (!words.length) {
+        // reduced motion: a still paragraph
+        for (var li = 0; li < 4; li++) { var xx = mx; while (xx < right - (li === 3 ? W * 0.3 : 0)) { var wl = 18 + Math.random() * 70; words.push({ i: Math.max(2, Math.round(N * 0.18)) + li * 2, x0: xx, x1: xx + wl, born: -1e6 }); xx += wl + 9; } }
+      }
+      words = words.filter(function (w) { return still || t - w.born < 14; });
+      for (var wi = 0; wi < words.length; wi++) {
+        var wd = words[wi], age = still ? 2 : t - wd.born, fade = age < 0.4 ? age / 0.4 : Math.max(0, 1 - (age - 4) / 10);
+        var wy = lineY(wd.i) - 5;
+        g.fillStyle = "rgba(" + INK[0] + "," + INK[1] + "," + INK[2] + "," + (0.5 * wr * soft * Math.min(1, fade)).toFixed(3) + ")";
+        g.fillRect(wd.x0, wy - 2, wd.x1 - wd.x0, 4);
+      }
+      if (!still) {
+        var on = pen.gap > 0 ? (Math.sin(t * 7) > 0 ? 1 : 0.15) : 1, cy = lineY(pen.i) - 5;
+        var cg = g.createRadialGradient(pen.x + 3, cy, 0, pen.x + 3, cy, 22);
+        cg.addColorStop(0, "rgba(255,240,210," + (0.85 * wr * on).toFixed(3) + ")");
+        cg.addColorStop(0.3, "rgba(" + CARET[0] + "," + CARET[1] + "," + CARET[2] + "," + (0.4 * wr * on).toFixed(3) + ")");
+        cg.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = cg; g.fillRect(pen.x - 20, cy - 22, 46, 44);
+        g.fillStyle = "rgba(255,236,200," + (0.9 * wr * on).toFixed(3) + ")"; g.fillRect(pen.x + 2, cy - 9, 2, 18);
       }
     }
 

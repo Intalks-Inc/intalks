@@ -131,6 +131,7 @@ svg.sig { display: block; aspect-ratio: 3764 / 2772; fill: currentColor; overflo
   background: radial-gradient(closest-side, rgba(90, 120, 255, 0.28), transparent);
   filter: blur(30px);
 }
+#version .shot::before { background: radial-gradient(closest-side, rgba(95, 211, 255, 0.16), rgba(47, 140, 255, 0.2) 45%, transparent); }
 #nightloom .shot::before { background: radial-gradient(closest-side, rgba(242, 177, 75, 0.16), rgba(90, 120, 255, 0.18) 45%, transparent); }
 .shot img { display: block; width: 100%; height: auto; }
 .reveal { opacity: 0; transform: translateY(36px) scale(.985); transition: opacity 1.1s ease, transform 1.4s cubic-bezier(.16, 1, .3, 1); }

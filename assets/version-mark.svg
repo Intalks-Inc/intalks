@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Version app icon: a page of text with its zoom ladder, and the "V." badge (two overlapping ribbons and a full stop).
+       tools/make_icons.py builds every PNG, .ico and .icns from this file. -->
+  <defs>
+    <linearGradient id="vi-tile" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#5fd3ff"/><stop offset=".55" stop-color="#2f8cff"/><stop offset="1" stop-color="#2747c8"/></linearGradient>
+    <radialGradient id="vi-gloss" cx=".25" cy=".1" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="vi-badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2a55"/><stop offset="1" stop-color="#0d1630"/></linearGradient>
+    <linearGradient id="vi-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7ceff"/><stop offset="1" stop-color="#6f93f5"/></linearGradient>
+    <filter id="vi-ps" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.6" flood-color="#04123a" flood-opacity=".3"/></filter>
+    <filter id="vi-bs" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx=".4" dy="1.2" stdDeviation="1.3" flood-color="#000" flood-opacity=".35"/></filter>
+  </defs>
+  <g class="vi-tile"><rect width="64" height="64" rx="14.2" fill="url(#vi-tile)"/><rect width="64" height="64" rx="14.2" fill="url(#vi-gloss)"/><rect x=".5" y=".5" width="63" height="63" rx="13.7" fill="none" stroke="#fff" stroke-opacity=".18"/></g>
+  <g class="vi-page"><rect x="19" y="9.5" width="36" height="45" rx="4.5" fill="#fffefb" filter="url(#vi-ps)"/>
+    <g stroke-linecap="round" stroke-width="2.6"><path class="vi-l" style="--i:0" d="M25 18h15" stroke="#1d1c1a"/><path class="vi-l" style="--i:1" d="M25 24.5h22" stroke="#a7a298"/><path class="vi-l" style="--i:2" d="M25 31h18" stroke="#a7a298"/><path class="vi-l" style="--i:3" d="M25 37.5h11" stroke="#a7a298"/>
+      <path class="vi-z" style="--i:0" d="M49.5 16.5v3.2" stroke="#2f8cff"/><path class="vi-z" style="--i:1" d="M48 24.5h3" stroke="#2f8cff"/><path class="vi-z" style="--i:2" d="M45.7 31h5.4" stroke="#2f8cff"/><path class="vi-z" style="--i:3" d="M43.6 37.5h7.4" stroke="#2f8cff"/></g></g>
+  <g class="vi-badge"><rect x="6.5" y="31" width="24" height="24" rx="5.5" fill="url(#vi-badge)" filter="url(#vi-bs)"/>
+    <g transform="translate(6.5 31) scale(.375)"><path class="vi-back" d="M41.7 13.5h8.6L35.9 50.5h-6.8z" fill="url(#vi-sky)"/><path class="vi-front" d="M10.3 13.5h12.4l13.2 37h-7.4z" fill="#fff"/><circle class="vi-dot" cx="49.6" cy="47.9" r="2.9" fill="#f6b73c"/></g></g>
+</svg>

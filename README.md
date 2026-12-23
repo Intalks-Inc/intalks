@@ -1,6 +1,6 @@
 # intalks.com
 
-The website of Intalks Inc.: PartSmith and NightLoom. A static page for GitHub Pages
+The website of Intalks Inc.: PartSmith, NightLoom and Version. A static page for GitHub Pages
 (`CNAME` points it at intalks.com). No build step.
 
 - `index.html`, `styles.css`, `site.js`: the page. `site.js` draws the moving background
