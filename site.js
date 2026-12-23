@@ -2,9 +2,12 @@
    The background is a loom of light: threads that flow like silk at the top,
    straighten into a measured grid beside PartSmith (points of light read along
    them at their own pace, like values found on a datasheet), and weave over and under in dyed colours beside
-   NightLoom, and lie down as ruled lines beside Version, where carets write words of light that
-   slowly fade, so the page is never the same twice. The pointer parts the threads. Nothing moves for people who ask
-   their system for less motion. */
+   NightLoom. Beside Version the cloth becomes text (textus: woven): the dyed threads lie flat,
+   each run of crossings where a thread went over the warp stays as a word and each crossing
+   where it went under is the space between, the shuttles write as they pass, lighting words in
+   their dye, and every so often the page folds to its key lines and opens again, as Version
+   reads a document at five levels. The pointer parts the threads. Nothing moves for people who
+   ask their system for less motion. */
 (function () {
   "use strict";
   var cv = document.getElementById("loom");
@@ -15,12 +18,11 @@
   var BLUE = [111, 140, 255], PALE = [170, 186, 255];
   var modes = ["flow", "grid", "weave", "write", "still"];
   var weight = { flow: 1, grid: 0, weave: 0, write: 0, still: 0 }, want = { flow: 1, grid: 0, weave: 0, write: 0, still: 0 };
-  var INK = [255, 214, 140], CARET = [246, 183, 60];
   var px = -9999, py = -9999, sx = -9999, sy = -9999;
   var stars = [], shuttles = [], readers = [];
-  // Write: carets type words along the ruled lines, each on its own part of the page; each word is
-  // kept with its birth time and fades, so the writing never stops and never piles up.
-  var pens = [], words = [], texts = [], measured = 0;
+  // Write: where each line sits and how bright it is as the page folds to its key lines, and
+  // where words sit in the window's text, so writing passes behind them only faintly.
+  var rowY = [], rowA = [], texts = [], measured = 0;
 
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -38,21 +40,39 @@
     }
     shuttles = [];
     for (var k = 0; k < 7; k++) shuttles.push({ i: Math.floor(Math.random() * N), x: Math.random() * W, v: 22 + Math.random() * 20, c: k % DYES.length });
-    pens = []; words = [];
-    var many = W < 700 ? 2 : 3;
-    for (var p = 0; p < many; p++) pens.push(newPen(p, many, true));
+    rowY = []; rowA = [];
+    for (var r2 = 0; r2 < N; r2++) { rowY.push((r2 + 0.5) / N * H); rowA.push(1); }
   }
-  // Each caret keeps to its own band of lines, from the left margin to the right, and starts at a
-  // different place so they never move in step.
-  function band(p, many) { var top = Math.max(2, Math.round(N * 0.1)), bottom = Math.round(N * 0.9); return [top + Math.floor((bottom - top) * p / many), top + Math.floor((bottom - top) * (p + 1) / many)]; }
   function behindText(x0, x1, y) {
     for (var k = 0; k < texts.length; k++) { var r = texts[k]; if (y > r[1] && y < r[3] && x1 > r[0] && x0 < r[2]) return true; }
     return false;
   }
-  function margin() { return W * (W < 700 ? 0.06 : 0.05); }
-  function newPen(p, many, first) {
-    var b = band(p, many), i = b[0] + 2 * Math.floor(Math.random() * Math.max(1, (b[1] - b[0]) / 2));
-    return { p: p, many: many, i: i, x: margin() + (first ? Math.random() * W * 0.7 : 0), gap: first ? Math.random() * 1.5 : 0.5, word: 0, speed: 70 + Math.random() * 40 };
+  // A small, fixed hash, so each line's words are the same every time it is drawn.
+  function hash(a, b) { var h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return h - Math.floor(h); }
+  // The page's levels: full text, then each line's key line for groups of 2, 4 and 8. A slow wave
+  // of folding moves down the page: lines near it gather into their key lines, deepest at its
+  // middle, and open out again as it passes, so the page is always mostly text, and always changing.
+  var REACH = 11; // rows from the wave's middle to where the text is whole again
+  function levelAt(i, t) {
+    var span = N + 2 * REACH, c = (t * 1.6) % span - REACH, d = Math.abs(i - c);
+    return d >= REACH ? 0 : Math.min(3, Math.floor(4 * (1 - d / REACH)));
+  }
+  // The key line of a line's group at a level: the first of the group, counted from the top.
+  function keyOf(i, lv) { var n = 1 << lv; return i - (i % n); }
+  // Words along line i, between x = 0 and W: each run of over-crossings of the warp is a word,
+  // one under-crossing is the space after it, and some lines end early or stay blank, like a page.
+  function wordsOf(i, warp) {
+    var out = [], even = (i % 2) ? 1 : -1, o = even === 1 ? 0 : 1;
+    if (hash(i, 7) < 0.12) return out; // a paragraph break
+    var end = W * (hash(i, 3) < 0.25 ? 0.35 + 0.4 * hash(i, 5) : 0.86 + 0.12 * hash(i, 9));
+    var u = o + (hash(i, 1) < 0.5 ? 0 : 2), m = 0, inset = Math.min(8, warp * 0.15);
+    while (u * warp < end) {
+      var n = [1, 1, 2, 2, 2, 3, 4][Math.floor(hash(i, 20 + m) * 7)];
+      var x0 = u * warp + inset, x1 = Math.min((u + 2 * n - 1) * warp - inset, end);
+      if (x1 > x0 + 4) out.push([x0, x1]);
+      u += 2 * n; m++;
+    }
+    return out;
   }
 
   // How much each kind of section fills the screen now.
@@ -91,6 +111,50 @@
     looping = true; lastMs = 0; requestAnimationFrame(loop);
   }
 
+  var lineYs = [];
+  // The words of line i, drawn along its thread. Quiet until a shuttle passes; the words it has just
+  // written glow in its dye and settle over some seconds; behind the window's text they stay faint.
+  function drawWords(i, ys, col, dye, warp, t, wr) {
+    var ws = wordsOf(i, warp), sh = null;
+    for (var k = 0; k < shuttles.length; k++) if (shuttles[k].i === i && shuttles[k].x > -40) { sh = shuttles[k]; break; }
+    var base = (W < 700 ? 0.34 : 0.36) * wr * Math.min(rowA[i], 1.6);
+    var ink = mix(col, [255, 255, 255], 0.18); // the darkest dyes lifted a little, so every line reads
+    var yAt = function (x) { var c = Math.max(0, Math.min(ys.length - 1, x / STEP)), c0 = Math.floor(c), c1 = Math.min(ys.length - 1, c0 + 1); return ys[c0] + (ys[c1] - ys[c0]) * (c - c0); };
+    var path = function (x0, x1) {
+      g.beginPath(); g.moveTo(x0, yAt(x0));
+      for (var x = (Math.floor(x0 / STEP) + 1) * STEP; x < x1; x += STEP) g.lineTo(x, yAt(x));
+      g.lineTo(x1, yAt(x1)); g.stroke();
+    };
+    g.lineCap = "round";
+    for (var w = 0; w < ws.length; w++) {
+      var x0 = ws[w][0], x1 = ws[w][1], faint = behindText(x0, x1, yAt((x0 + x1) / 2)) ? 0.3 : 1;
+      // Quiet words: the thread's own colour, a little bolder than the rule beneath.
+      g.lineWidth = (W < 700 ? 2 : 2.6) + 0.55 * Math.max(0, rowA[i] - 1) * 4; // key lines grow bolder as lines gather into them
+      g.strokeStyle = "rgba(" + (ink[0] | 0) + "," + (ink[1] | 0) + "," + (ink[2] | 0) + "," + (base * faint).toFixed(3) + ")";
+      path(x0, x1);
+      if (!sh || sh.x <= x0) continue;
+      // Written by the shuttle on this line: up to where it is now, glowing in its dye, then settling.
+      var end = Math.min(x1, sh.x), age = (sh.x - end) / (sh.v * (1 + wr * 1.6)), glow = Math.exp(-age / 6);
+      if (glow < 0.03) continue;
+      var d = DYES[sh.c], lit = mix(d, [255, 255, 255], 0.35);
+      g.strokeStyle = "rgba(" + (lit[0] | 0) + "," + (lit[1] | 0) + "," + (lit[2] | 0) + "," + (0.8 * glow * wr * Math.min(rowA[i], 1) * faint).toFixed(3) + ")";
+      path(x0, end);
+    }
+    g.lineCap = "butt";
+  }
+  // The page folds: each line moves to its key line at the present level, and lines that are not
+  // key lines fade, so the page reads as fewer, brighter lines and then opens out again.
+  function fold(t, dt) {
+    for (var i = 0; i < N; i++) {
+      var level = still ? 0 : levelAt(i, t);
+      var key = keyOf(i, level), y0 = (i + 0.5) / N * H, yk = (key + 0.5) / N * H;
+      // Lines slide into their key line and give it their light: the outline is fewer, bolder lines.
+      var ty = yk + (y0 - yk) * 0.04, ta = i === key ? 1 + 0.15 * level : 0;
+      var k = still ? 1 : Math.min(1, dt * 1.6);
+      rowY[i] += (ty - rowY[i]) * k; rowA[i] += (ta - rowA[i]) * k;
+    }
+  }
+
   function frame(ms) {
     var t = ms / 1000;
     var dt = lastMs ? Math.min(Math.max((ms - lastMs) / 1000, 0), 0.05) : 0;
@@ -99,6 +163,7 @@
     modes.forEach(function (m) { weight[m] += (want[m] - weight[m]) * (still ? 1 : 0.05); });
     sx += (px - sx) * 0.12; sy += (py - sy) * 0.12;
     var wf = weight.flow, wg = weight.grid, ww = weight.weave, wr = weight.write, wq = weight.still;
+    fold(t, dt);
 
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.globalCompositeOperation = "source-over";
@@ -129,11 +194,11 @@
     for (var i = 0; i < N; i++) {
       var f = (i + 0.5) / N, even = (i % 2) ? 1 : -1;
       var dye = DYES[i % DYES.length];
-      var col = mix(mix(BLUE, PALE, f * 0.6), dye, ww * 0.85);
-      // Ruled lines glow and dim slowly, each in its own time, as light passes over a page.
-      var alpha = (0.26 * wf + 0.16 * wg + 0.28 * ww + 0.2 * wr * (0.7 + 0.3 * Math.sin(t * 0.35 + i * 0.9)) + 0.07 * wq) * (W < 700 ? 0.7 : 1);
+      var col = mix(mix(BLUE, PALE, f * 0.6), dye, (ww + wr) * 0.85);
+      // Written: the thread itself is only a faint rule under its words.
+      var alpha = (0.26 * wf + 0.16 * wg + 0.28 * ww + 0.08 * wr * rowA[i] + 0.07 * wq) * (W < 700 ? 0.7 : 1);
       g.lineWidth = 1 + ww * 1.6;
-      g.beginPath();
+      var ys = lineYs; g.beginPath();
       for (var c = 0; c < cols; c++) {
         var x = c * STEP;
         // Flow: a ribbon that fans out and pinches in as it drifts.
@@ -148,16 +213,18 @@
         var ph = Math.cos(Math.PI * (x / warp - 0.5)) * even;
         var yw = f * H + ph * (H / N) * 0.32;
         var yq = f * H + 2 * Math.sin(x * 0.004 + t * 0.2 + i);
-        // Write: ruled lines, like a page, that breathe very slightly.
-        var yr = f * H + 0.8 * Math.sin(x * 0.006 + t * 0.5 + i);
+        // Write: the cloth lies flat as lines of text, gathered to its key lines as it folds.
+        var yr = rowY[i];
         var y = yf * wf + yg * wg + yw * ww + yr * wr + yq * wq;
         // The pointer parts the threads around it.
         var dx = x - sx, dy = y - sy, d2 = dx * dx + dy * dy;
         if (d2 < 90000) y += dy * 1.6 * Math.exp(-d2 / 14000);
+        ys[c] = y;
         if (c === 0) g.moveTo(x, y); else g.lineTo(x, y);
       }
       g.strokeStyle = "rgba(" + (col[0] | 0) + "," + (col[1] | 0) + "," + (col[2] | 0) + "," + alpha.toFixed(3) + ")";
       g.stroke();
+      if (wr > 0.03 && rowA[i] > 0.02) drawWords(i, ys, col, dye, warp / 2, t, wr);
     }
 
     // Grid: points of light read along the threads, each at its own pace, with a short trail.
@@ -177,63 +244,25 @@
       }
     }
 
-    // Weave: shuttles carry a bright point along their thread.
-    if (ww > 0.04) {
+    // Weave and write: shuttles carry a bright point along their thread. Beside Version they write:
+    // the words they pass light up in their dye and settle back over the next seconds.
+    if (ww + wr > 0.04) {
+      var ws = ww + wr;
       for (var k = 0; k < shuttles.length; k++) {
         var sh = shuttles[k];
-        if (!still) sh.x += sh.v * dt;
-        if (sh.x > W + 40) { sh.x = -40; sh.i = Math.floor(Math.random() * N); }
+        if (!still) sh.x += sh.v * (1 + wr * 1.6) * dt; // writing is a little brisker than weaving
+        if (sh.x > W + 40) {
+          // Next row: when writing, only a line that is showing at this level, so no shuttle writes in the dark.
+          sh.x = -40; sh.i = Math.floor(Math.random() * N);
+          if (wr > 0.5) for (var tries = 0; tries < 20 && (rowA[sh.i] < 0.6 || !wordsOf(sh.i, warp / 2).length); tries++) sh.i = Math.floor(Math.random() * N);
+        }
         var fy = (sh.i + 0.5) / N * H, ev = (sh.i % 2) ? 1 : -1;
-        var sy2 = fy + Math.cos(Math.PI * (sh.x / warp - 0.5)) * ev * (H / N) * 0.32;
-        var dd = DYES[sh.c], glow = g.createRadialGradient(sh.x, sy2, 0, sh.x, sy2, 26);
-        glow.addColorStop(0, "rgba(255,255,255," + (0.9 * ww).toFixed(3) + ")");
-        glow.addColorStop(0.25, "rgba(" + dd[0] + "," + dd[1] + "," + dd[2] + "," + (0.55 * ww).toFixed(3) + ")");
+        var sy2 = (fy + Math.cos(Math.PI * (sh.x / warp - 0.5)) * ev * (H / N) * 0.32) * (ww / ws) + rowY[sh.i] * (wr / ws);
+        var dd = DYES[sh.c], glow = g.createRadialGradient(sh.x, sy2, 0, sh.x, sy2, 26), a = Math.min(1, ws) * (wr > ww ? Math.max(rowA[sh.i], 0.2) : 1);
+        glow.addColorStop(0, "rgba(255,255,255," + (0.9 * a).toFixed(3) + ")");
+        glow.addColorStop(0.25, "rgba(" + dd[0] + "," + dd[1] + "," + dd[2] + "," + (0.55 * a).toFixed(3) + ")");
         glow.addColorStop(1, "rgba(0,0,0,0)");
         g.fillStyle = glow; g.fillRect(sh.x - 26, sy2 - 26, 52, 52);
-      }
-    }
-
-    // Write: words of light along the ruled lines, and a caret that blinks when it pauses.
-    if (wr > 0.04) {
-      var mx = margin();
-      var lineY = function (i) { return (i + 0.5) / N * H; }, right = W - mx, soft = W < 700 ? 0.6 : 0.8;
-      if (!still) {
-        for (var pi = 0; pi < pens.length; pi++) {
-          var pen = pens[pi];
-          if (pen.gap > 0) { pen.gap -= dt; continue; }
-          if (pen.word <= 0) { pen.word = 18 + Math.random() * 70; pen.cur = { i: pen.i, x0: pen.x, x1: pen.x, born: t }; words.push(pen.cur); }
-          var adv = Math.min(pen.word, pen.speed * dt); pen.x += adv; pen.word -= adv;
-          pen.cur.x1 = pen.x;
-          if (pen.word <= 0) { pen.x += 9; pen.gap = Math.random() < 0.12 ? 0.9 + Math.random() * 0.8 : 0.08 + Math.random() * 0.2; }
-          if (pen.x > right) {
-            // A new line in its band; past the band's last line, back to its first.
-            var b = band(pen.p, pen.many);
-            pen.x = mx; pen.i += 2; pen.gap = 0.5;
-            if (pen.i >= b[1]) pen.i = b[0];
-          }
-        }
-      } else if (!words.length) {
-        // reduced motion: still paragraphs
-        for (var pp = 0; pp < pens.length; pp++) {
-          var bb = band(pp, pens.length);
-          for (var li = 0; li < 3 && bb[0] + li * 2 < bb[1]; li++) { var xx = mx; while (xx < right - (li === 2 ? W * 0.3 : 0)) { var wl = 18 + Math.random() * 70; words.push({ i: bb[0] + li * 2, x0: xx, x1: Math.min(xx + wl, right), born: -1e6 }); xx += wl + 9; } }
-        }
-      }
-      words = words.filter(function (w) { return still || t - w.born < 14; });
-      for (var wi = 0; wi < words.length; wi++) {
-        var wd = words[wi], age = still ? 2 : t - wd.born, fade = age < 0.4 ? age / 0.4 : Math.max(0, 1 - (age - 4) / 10);
-        var wy = lineY(wd.i) - 5;
-        g.fillStyle = "rgba(" + INK[0] + "," + INK[1] + "," + INK[2] + "," + (0.5 * wr * soft * Math.min(1, fade) * (behindText(wd.x0, wd.x1, wy) ? 0.12 : 1)).toFixed(3) + ")";
-        g.fillRect(wd.x0, wy - 2, wd.x1 - wd.x0, 4);
-      }
-      if (!still) for (var ci = 0; ci < pens.length; ci++) {
-        var pc = pens[ci], cy = lineY(pc.i) - 5, on = (pc.gap > 0 ? (Math.sin(t * 7 + ci) > 0 ? 1 : 0.15) : 1) * (behindText(pc.x - 4, pc.x + 8, cy) ? 0.15 : 1);
-        var cg = g.createRadialGradient(pc.x + 3, cy, 0, pc.x + 3, cy, 22);
-        cg.addColorStop(0, "rgba(255,240,210," + (0.85 * wr * on).toFixed(3) + ")");
-        cg.addColorStop(0.3, "rgba(" + CARET[0] + "," + CARET[1] + "," + CARET[2] + "," + (0.4 * wr * on).toFixed(3) + ")");
-        cg.addColorStop(1, "rgba(0,0,0,0)");
-        g.fillStyle = cg; g.fillRect(pc.x - 20, cy - 22, 46, 44);
-        g.fillStyle = "rgba(255,236,200," + (0.9 * wr * on).toFixed(3) + ")"; g.fillRect(pc.x + 2, cy - 9, 2, 18);
       }
     }
 
