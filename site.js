@@ -5,7 +5,10 @@
    NightLoom. Beside Version the cloth becomes text (textus: woven): the dyed threads lie flat,
    each run of crossings where a thread went over the warp stays as a word and each crossing
    where it went under is the space between, the shuttles write as they pass, lighting words in
-   their dye, softly, and the page stays calm, the quietest part of the loom. The pointer parts the threads. Nothing moves for people who
+   their dye, softly, and the page stays calm, the quietest part of the loom. Beside HQ10 the threads
+   rise into a surface: each thread becomes a row of points on a slow swell seen in perspective, far rows
+   small and close, near rows larger, crests catching the light, with coloured lights drifting above it
+   like the lit windows of an office at night. The pointer parts the threads. Nothing moves for people who
    ask their system for less motion. */
 (function () {
   "use strict";
@@ -15,10 +18,10 @@
   var W = 0, H = 0, dpr = 1, N = 0, STEP = 14;
   var DYES = [[58, 86, 183], [200, 69, 47], [47, 143, 118], [217, 154, 23], [138, 74, 158], [75, 154, 201], [184, 55, 95], [124, 154, 45]];
   var BLUE = [111, 140, 255], PALE = [170, 186, 255];
-  var modes = ["flow", "grid", "weave", "write", "still"];
-  var weight = { flow: 1, grid: 0, weave: 0, write: 0, still: 0 }, want = { flow: 1, grid: 0, weave: 0, write: 0, still: 0 };
+  var modes = ["flow", "grid", "weave", "write", "surface", "still"];
+  var weight = { flow: 1, grid: 0, weave: 0, write: 0, surface: 0, still: 0 }, want = { flow: 1, grid: 0, weave: 0, write: 0, surface: 0, still: 0 };
   var px = -9999, py = -9999, sx = -9999, sy = -9999;
-  var stars = [], shuttles = [], readers = [];
+  var stars = [], shuttles = [], readers = [], lights = [];
   // Write: where each line of text sits and how bright it is, and where words sit in the
   // window's text, so writing passes behind them only faintly.
   var rowY = [], rowA = [], texts = [], measured = 0;
@@ -39,6 +42,13 @@
     }
     shuttles = [];
     for (var k = 0; k < 7; k++) shuttles.push({ i: Math.floor(Math.random() * N), x: Math.random() * W, v: 22 + Math.random() * 20, c: k % DYES.length });
+    // Surface: soft coloured lights above the swell, each drifting at its own slow pace.
+    lights = [];
+    var LC = [[96, 140, 255], [255, 104, 186], [168, 110, 255], [86, 206, 255], [236, 128, 255], [120, 170, 255]];
+    for (var l = 0, nl = Math.max(9, Math.min(22, Math.round(W * H / 70000))); l < nl; l++) {
+      var near = Math.random();
+      lights.push({ x: Math.random(), y: 0.12 + Math.random() * 0.8, r: 6 + near * near * 30, a: 0.35 + 0.55 * Math.random(), c: LC[l % LC.length], vx: (Math.random() - 0.5) * 0.006, vy: (Math.random() - 0.5) * 0.004, ph: Math.random() * 6.28 });
+    }
     rowY = []; rowA = [];
     for (var r2 = 0; r2 < N; r2++) { rowY.push((r2 + 0.5) / N * H); rowA.push(1); }
   }
@@ -100,7 +110,7 @@
     looping = true; lastMs = 0; requestAnimationFrame(loop);
   }
 
-  var lineYs = [], WRITERS = 3; // shuttles that keep going beside Version; the others rest
+  var lineYs = [], surf = [], WRITERS = 3; // shuttles that keep going beside Version; the others rest
   // The words of line i, drawn along its thread. Quiet until a shuttle passes; the words it has just
   // written glow in its dye and settle over some seconds; behind the window's text they stay faint.
   function drawWords(i, ys, col, dye, warp, t, wr) {
@@ -138,7 +148,7 @@
     if (ms - measured > 500) { measured = ms; measure(); } // text slides in as it appears
     modes.forEach(function (m) { weight[m] += (want[m] - weight[m]) * (still ? 1 : 0.05); });
     sx += (px - sx) * 0.12; sy += (py - sy) * 0.12;
-    var wf = weight.flow, wg = weight.grid, ww = weight.weave, wr = weight.write, wq = weight.still;
+    var wf = weight.flow, wg = weight.grid, ww = weight.weave, wr = weight.write, wsf = weight.surface, wq = weight.still;
 
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.globalCompositeOperation = "source-over";
@@ -171,7 +181,9 @@
       var dye = DYES[i % DYES.length];
       var col = mix(mix(BLUE, PALE, f * 0.6), dye, (ww + wr) * 0.85);
       // Written: the thread itself is only a faint rule under its words.
-      var alpha = (0.26 * wf + 0.16 * wg + 0.28 * ww + 0.08 * wr * rowA[i] + 0.07 * wq) * (W < 700 ? 0.7 : 1);
+      var alpha = (0.26 * wf + 0.16 * wg + 0.28 * ww + 0.08 * wr * rowA[i] + 0.09 * wsf + 0.07 * wq) * (W < 700 ? 0.7 : 1);
+      // Surface: far rows sit high and close together, near rows low and apart.
+      var zf = Math.pow(f, 1.35), ybase = H * (0.3 + 0.62 * zf), amp = H * 0.15 * (0.25 + 0.75 * f);
       g.lineWidth = 1 + ww * 1.6;
       var ys = lineYs; g.beginPath();
       for (var c = 0; c < cols; c++) {
@@ -190,7 +202,14 @@
         var yq = f * H + 2 * Math.sin(x * 0.004 + t * 0.2 + i);
         // Write: the cloth lies flat as lines of text.
         var yr = rowY[i];
-        var y = yf * wf + yg * wg + yw * ww + yr * wr + yq * wq;
+        // Surface: a slow swell, crossing the page on a diagonal and rolling towards you.
+        var hs = 0;
+        if (wsf > 0.01) {
+          hs = 1.0 * Math.sin(x * 0.0024 - f * 6.5 + t * 0.1) + 0.5 * Math.sin(x * 0.0047 + f * 3.1 - t * 0.13) + 0.25 * Math.sin((x - f * 700) * 0.009 + t * 0.15);
+          surf[c] = hs;
+        }
+        var ys2 = ybase - hs * amp - (x / W - 0.5) * H * 0.1 * (1 - f);
+        var y = yf * wf + yg * wg + yw * ww + yr * wr + ys2 * wsf + yq * wq;
         // The pointer parts the threads around it.
         var dx = x - sx, dy = y - sy, d2 = dx * dx + dy * dy;
         if (d2 < 90000) y += dy * 1.6 * Math.exp(-d2 / 14000);
@@ -200,6 +219,18 @@
       g.strokeStyle = "rgba(" + (col[0] | 0) + "," + (col[1] | 0) + "," + (col[2] | 0) + "," + alpha.toFixed(3) + ")";
       g.stroke();
       if (wr > 0.03 && rowA[i] > 0.02) drawWords(i, ys, col, dye, warp / 2, t, wr);
+      // Surface: the row as points, larger and brighter as it comes near, brightest on the crests.
+      if (wsf > 0.03) {
+        var dc = mix(mix([70, 110, 255], [150, 112, 255], f), [255, 120, 200], Math.max(0, f - 0.7) * 1.2);
+        var crest = mix(dc, [200, 235, 255], 0.6), sz = (W < 700 ? 0.8 : 1) * (1 + 1.8 * f), every = f < 0.35 ? 2 : 1;
+        for (var c2 = (i % 2) * every; c2 < cols; c2 += 2 * every) {
+          var hh = (surf[c2] + 1.75) / 3.5, sa = wsf * (0.22 + 0.66 * f) * (0.32 + 0.68 * hh * hh);
+          if (sa < 0.01) continue;
+          var cc = hh > 0.72 ? crest : dc;
+          g.fillStyle = "rgba(" + (cc[0] | 0) + "," + (cc[1] | 0) + "," + (cc[2] | 0) + "," + Math.min(1, sa).toFixed(3) + ")";
+          g.fillRect(c2 * STEP - sz / 2, ys[c2] - sz / 2, sz, sz);
+        }
+      }
     }
 
     // Grid: points of light read along the threads, each at its own pace, with a short trail.
@@ -216,6 +247,23 @@
         g.fillStyle = trail; g.fillRect(rx - rd.len, ry - 0.75, rd.len, 1.5);
         g.fillStyle = "rgba(170,215,255," + lit.toFixed(3) + ")";
         g.beginPath(); g.arc(rx, ry, 1.6 + rd.a * 0.9, 0, 6.283); g.fill();
+      }
+    }
+
+    // Surface: coloured lights drift above the swell, softly breathing; the pointer moves them aside too.
+    if (wsf > 0.04) {
+      for (var q2 = 0; q2 < lights.length; q2++) {
+        var lt = lights[q2];
+        if (!still) { lt.x = (lt.x + lt.vx * dt + 1.2) % 1.2 - 0.1; lt.y += lt.vy * dt; if (lt.y < 0.08 || lt.y > 0.95) lt.vy = -lt.vy; }
+        var lx = lt.x * W, ly = lt.y * H, ldx = lx - sx, ldy = ly - sy, ld2 = ldx * ldx + ldy * ldy;
+        if (ld2 < 90000) ly += ldy * 1.6 * Math.exp(-ld2 / 14000);
+        var la = wsf * lt.a * (0.7 + 0.3 * Math.sin(t * 0.6 + lt.ph)), lr = lt.r * (W < 700 ? 0.7 : 1), lc = lt.c;
+        var lg = g.createRadialGradient(lx, ly, 0, lx, ly, lr * 2.2);
+        lg.addColorStop(0, "rgba(255,255,255," + (0.55 * la).toFixed(3) + ")");
+        lg.addColorStop(0.18, "rgba(" + lc[0] + "," + lc[1] + "," + lc[2] + "," + (0.6 * la).toFixed(3) + ")");
+        lg.addColorStop(0.45, "rgba(" + lc[0] + "," + lc[1] + "," + lc[2] + "," + (0.18 * la).toFixed(3) + ")");
+        lg.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = lg; g.fillRect(lx - lr * 2.2, ly - lr * 2.2, lr * 4.4, lr * 4.4);
       }
     }
 
