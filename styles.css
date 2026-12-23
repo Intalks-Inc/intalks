@@ -50,6 +50,9 @@ svg.sig { display: block; aspect-ratio: 3764 / 2772; fill: currentColor; overflo
 .bar.solid { background: rgba(6, 9, 24, 0.72); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-color: var(--line); }
 .bar-logo { color: #fff; display: block; width: 92px; opacity: 0; transform: translateY(-6px); transition: opacity .5s, transform .5s; }
 .bar.solid .bar-logo { opacity: 1; transform: none; }
+/* The sections and Contact arrive with the logo, once the signature has scrolled away. */
+.bar nav { opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .5s, transform .5s, visibility 0s .5s; }
+.bar.solid nav { opacity: 1; visibility: visible; transform: none; transition: opacity .5s, transform .5s, visibility 0s; }
 .bar nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 32px); font-size: 15px; }
 .bar nav a { text-decoration: none; color: var(--soft); transition: color .2s; }
 .bar nav a:hover, .bar nav a[aria-current="true"] { color: var(--ink); }
@@ -83,22 +86,22 @@ svg.sig { display: block; aspect-ratio: 3764 / 2772; fill: currentColor; overflo
 .pen-paths { position: absolute; width: 0; height: 0; overflow: hidden; }
 .hero-line {
   font-size: clamp(24px, 3.4vw, 40px); line-height: 1.18; font-weight: 600; letter-spacing: -0.018em;
-  max-width: 21ch; text-wrap: balance;
+  max-width: 37ch; text-wrap: balance;
   opacity: 0; animation: rise .9s ease 2.9s forwards;
 }
 .hero-sub { margin-top: 16px; color: var(--soft); font-size: 17px; opacity: 0; animation: rise .9s ease 3.15s forwards; }
 .hero-pick {
-  list-style: none; padding: 0; margin: 52px 0 0; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+  list-style: none; padding: 0; margin: 52px auto 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: min(100%, 1240px);
   opacity: 0; animation: rise .9s ease 3.4s forwards;
 }
 .hero-pick a {
-  display: block; text-align: left; text-decoration: none; min-width: 250px;
+  display: block; height: 100%; box-sizing: border-box; text-align: left; text-decoration: none;
   padding: 16px 22px; border-radius: 14px; border: 1px solid var(--line);
   background: rgba(10, 14, 36, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   transition: border-color .25s, transform .25s;
 }
 .hero-pick a:hover { border-color: rgba(111, 140, 255, 0.6); transform: translateY(-2px); }
-.hero-pick a { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+.hero-pick a { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; align-content: center; }
 .hero-pick .app { grid-row: span 2; width: 40px; height: 40px; }
 .hero-pick b { display: block; font-size: 19px; letter-spacing: -0.01em; }
 .hero-pick span { color: var(--soft); font-size: 14.5px; }
@@ -203,7 +206,9 @@ svg.sig { display: block; aspect-ratio: 3764 / 2772; fill: currentColor; overflo
   .facts { grid-template-columns: 1fr 1fr; gap: 24px 24px; }
   .lic-cols { grid-template-columns: 1fr; gap: 28px; }
 }
+@media (max-width: 1100px) { .hero-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 720px); } }
 @media (max-width: 620px) {
+  .hero-pick { grid-template-columns: 1fr; }
   body { font-size: 16px; }
   .bar nav a:not(.bar-cta) { display: none; }
   .bar-logo { width: 74px; }
