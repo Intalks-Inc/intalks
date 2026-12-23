@@ -233,6 +233,9 @@
         }
         var fy = (sh.i + 0.5) / N * H, ev = (sh.i % 2) ? 1 : -1;
         var sy2 = (fy + Math.cos(Math.PI * (sh.x / warp - 0.5)) * ev * (H / N) * 0.32) * (ww / ws) + rowY[sh.i] * (wr / ws);
+        // The pointer parts the threads, and the shuttles on them move with them, as the points do beside PartSmith.
+        var pdx = sh.x - sx, pdy = sy2 - sy, pd2 = pdx * pdx + pdy * pdy;
+        if (pd2 < 90000) sy2 += pdy * 1.6 * Math.exp(-pd2 / 14000);
         var dd = DYES[sh.c], glow = g.createRadialGradient(sh.x, sy2, 0, sh.x, sy2, 26), a = Math.min(1, ws) * (k < WRITERS ? 1 - 0.35 * wr : 1 - wr); // fewer, softer shuttles while writing
         glow.addColorStop(0, "rgba(255,255,255," + (0.9 * a).toFixed(3) + ")");
         glow.addColorStop(0.25, "rgba(" + dd[0] + "," + dd[1] + "," + dd[2] + "," + (0.55 * a).toFixed(3) + ")");
