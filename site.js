@@ -47,7 +47,11 @@
     var LC = [[96, 140, 255], [255, 104, 186], [168, 110, 255], [86, 206, 255], [236, 128, 255], [120, 170, 255]];
     for (var l = 0, nl = Math.max(9, Math.min(22, Math.round(W * H / 70000))); l < nl; l++) {
       var near = Math.random();
-      lights.push({ x: Math.random(), y: 0.12 + Math.random() * 0.8, r: 6 + near * near * 30, a: 0.35 + 0.55 * Math.random(), c: LC[l % LC.length], vx: (Math.random() - 0.5) * 0.006, vy: (Math.random() - 0.5) * 0.004, ph: Math.random() * 6.28 });
+      // Most ride the swell along a thread, at their own pace, like the points beside PartSmith; the rest float above it.
+      var ride = l % 5 < 3, dir = Math.random() < 0.5 ? -1 : 1;
+      lights.push({ ride: ride, i: Math.floor(N * (0.25 + 0.75 * Math.random())), x: Math.random() * W, y: 0.12 + Math.random() * 0.5,
+        r: ride ? 4 + near * 9 : 10 + near * near * 26, a: 0.4 + 0.5 * Math.random(), c: LC[l % LC.length],
+        vx: ride ? 20 + Math.random() * 38 : dir * (6 + Math.random() * 12), vy: (Math.random() - 0.5) * 10, ph: Math.random() * 6.28 });
     }
     rowY = []; rowA = [];
     for (var r2 = 0; r2 < N; r2++) { rowY.push((r2 + 0.5) / N * H); rowA.push(1); }
@@ -95,6 +99,9 @@
     modes.forEach(function (m) { want[m] = sum ? w[m] / sum : (m === "flow" ? 1 : 0); });
   }
 
+  // Surface: the height of the swell at x on the thread at depth f (0 far, 1 near), and where that sits on screen.
+  function swell(x, f, t) { return 1.0 * Math.sin(x * 0.0024 - f * 6.5 + t * 0.06) + 0.5 * Math.sin(x * 0.0047 + f * 3.1 - t * 0.08) + 0.25 * Math.sin((x - f * 700) * 0.009 + t * 0.09); }
+  function surfaceY(x, f, h) { return H * (0.3 + 0.62 * Math.pow(f, 1.35)) - h * H * 0.15 * (0.25 + 0.75 * f) - (x / W - 0.5) * H * 0.1 * (1 - f); }
   function mix(a, b, f) { return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; }
 
   // One loop only, and movement by the clock rather than by frames, so a fast screen
@@ -183,7 +190,6 @@
       // Written: the thread itself is only a faint rule under its words.
       var alpha = (0.26 * wf + 0.16 * wg + 0.28 * ww + 0.08 * wr * rowA[i] + 0.09 * wsf + 0.07 * wq) * (W < 700 ? 0.7 : 1);
       // Surface: far rows sit high and close together, near rows low and apart.
-      var zf = Math.pow(f, 1.35), ybase = H * (0.3 + 0.62 * zf), amp = H * 0.15 * (0.25 + 0.75 * f);
       g.lineWidth = 1 + ww * 1.6;
       var ys = lineYs; g.beginPath();
       for (var c = 0; c < cols; c++) {
@@ -205,10 +211,10 @@
         // Surface: a slow swell, crossing the page on a diagonal and rolling towards you.
         var hs = 0;
         if (wsf > 0.01) {
-          hs = 1.0 * Math.sin(x * 0.0024 - f * 6.5 + t * 0.06) + 0.5 * Math.sin(x * 0.0047 + f * 3.1 - t * 0.08) + 0.25 * Math.sin((x - f * 700) * 0.009 + t * 0.09);
+          hs = swell(x, f, t);
           surf[c] = hs;
         }
-        var ys2 = ybase - hs * amp - (x / W - 0.5) * H * 0.1 * (1 - f);
+        var ys2 = surfaceY(x, f, hs);
         var y = yf * wf + yg * wg + yw * ww + yr * wr + ys2 * wsf + yq * wq;
         // The pointer parts the threads around it.
         var dx = x - sx, dy = y - sy, d2 = dx * dx + dy * dy;
@@ -254,8 +260,13 @@
     if (wsf > 0.04) {
       for (var q2 = 0; q2 < lights.length; q2++) {
         var lt = lights[q2];
-        if (!still) { lt.x += lt.vx * dt; if (lt.x < -0.1) lt.x += 1.2; else if (lt.x > 1.1) lt.x -= 1.2; lt.y += lt.vy * dt; if (lt.y < 0.08 || lt.y > 0.95) lt.vy = -lt.vy; }
-        var lx = lt.x * W, ly = lt.y * H, ldx = lx - sx, ldy = ly - sy, ld2 = ldx * ldx + ldy * ldy;
+        if (!still) {
+          lt.x += lt.vx * dt;
+          if (lt.x > W + 60) { lt.x = -60; if (lt.ride) lt.i = Math.floor(N * (0.25 + 0.75 * Math.random())); }
+          else if (lt.x < -60) lt.x = W + 60;
+          if (!lt.ride) { lt.y += lt.vy / H * dt; if (lt.y < 0.08 || lt.y > 0.62) lt.vy = -lt.vy; }
+        }
+        var lf = (lt.i + 0.5) / N, lx = lt.x, ly = lt.ride ? surfaceY(lx, lf, swell(lx, lf, t)) : lt.y * H, ldx = lx - sx, ldy = ly - sy, ld2 = ldx * ldx + ldy * ldy;
         if (ld2 < 90000) ly += ldy * 1.6 * Math.exp(-ld2 / 14000);
         var la = wsf * lt.a * (0.75 + 0.25 * Math.sin(t * 0.35 + lt.ph)), lr = lt.r * (W < 700 ? 0.7 : 1), lc = lt.c;
         var lg = g.createRadialGradient(lx, ly, 0, lx, ly, lr * 2.2);
