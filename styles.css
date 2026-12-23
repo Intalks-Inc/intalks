@@ -131,7 +131,6 @@ svg.sig { display: block; aspect-ratio: 3764 / 2772; fill: currentColor; overflo
 .source a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); text-decoration: none; font-size: 14.5px; transition: color .2s, border-color .2s, background .2s; }
 .source a:hover { color: var(--ink); border-color: rgba(111, 140, 255, 0.6); background: rgba(111, 140, 255, 0.08); }
 .gh-mark { width: 16px; height: 16px; flex: none; }
-.foot-gh { color: inherit; }
 
 .shot { margin: clamp(36px, 6vh, 64px) auto 0; max-width: var(--wrap); position: relative; }
 /* A pool of light under the devices, so they sit on the night instead of floating. */
